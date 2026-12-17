@@ -1,0 +1,45 @@
+flowchart TD
+  C0["C0: Universal Top Concept (47 ops)"]
+  C1["C1: Concept[arity:0] (44 ops)"]
+  C2["C2: Concept[UsesLibrary] (42 ops)"]
+  C3["C3: Concept[UsesLibrary ∧ arity:0] (40 ops)"]
+  C4["C4: Concept[RowProg] (32 ops)"]
+  C5["C5: Concept[RowProg ∧ arity:0] (31 ops)"]
+  C6["C6: Concept[RowProg ∧ UsesLibrary] (30 ops)"]
+  C7["C7: Concept[RowProg ∧ UsesLibrary ∧ arity:0] (29 ops)"]
+  C8["C8: Concept[Domain:Table] (24 ops)"]
+  C9["C9: Concept[Domain:Table ∧ arity:0] (23 ops)"]
+  C10["C10: Concept[Domain:Table ∧ UsesLibrary] (22 ops)"]
+  C11["C11: Concept[Domain:Table ∧ RowProg ∧ arity:0] (21 ops)"]
+  C12["C12: Concept[Domain:Table ∧ UsesLibrary ∧ arity:0] (21 ops)"]
+  C13["C13: Concept[Domain:Table ∧ RowProg ∧ UsesLibrary] (20 ops)"]
+  C14["C14: Concept[Commutative ∧ arity:0] (14 ops)"]
+  C15["C15: Concept[Commutative ∧ UsesLibrary ∧ arity:0] (13 ops)"]
+  C0 --> C1
+  C0 --> C2
+  C1 --> C3
+  C2 --> C3
+  C0 --> C4
+  C1 --> C5
+  C4 --> C5
+  C2 --> C6
+  C4 --> C6
+  C3 --> C7
+  C5 --> C7
+  C6 --> C7
+  C0 --> C8
+  C1 --> C9
+  C8 --> C9
+  C2 --> C10
+  C8 --> C10
+  C5 --> C11
+  C9 --> C11
+  C3 --> C12
+  C9 --> C12
+  C10 --> C12
+  C7 --> C13
+  C11 --> C13
+  C12 --> C13
+  C1 --> C14
+  C3 --> C15
+  C14 --> C15

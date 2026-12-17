@@ -1,0 +1,24 @@
+name: Verify 4-Layer Scientific Closure
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-closure:
+    name: Lean 4 Formal Proofs + Zero-Trust Lossless MDL Closure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout axiom-research
+        uses: actions/checkout@v4
+
+      - name: Install Lean 4.30.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.30.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Run full 4-layer zero-trust closure verification
+        run: |
+          chmod +x ./verify.sh
+          ./verify.sh

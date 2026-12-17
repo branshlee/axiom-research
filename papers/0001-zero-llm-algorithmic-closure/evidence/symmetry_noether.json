@@ -1,0 +1,13 @@
+{
+  "label": "noether_xor.raw",
+  "bytes": 384,
+  "scale": 1,
+  "blocks": 384,
+  "geometric_strides": [],
+  "raw_cts8_bits": 3073,
+  "best_reduced_bits": 2737,
+  "best_gain_bits": 336,
+  "findings": [
+    {"tag": "Noether:xor_parity(W=8,C=0x5a)", "conservation": true, "fidelity_q10": 1024, "background_q10": 4, "exact_matches": 48, "witnesses": 48, "reduced_bits": 2737, "gain_bits": 336}
+  ]
+}
