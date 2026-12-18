@@ -15,16 +15,36 @@ This automated milestone monograph records Axiom's verified evolutionary state u
 
 ## 1. Verified Evolutionary Delta (`r1280` → `r1281-1380`)
 
-| Metric | Previous (`r1280`) | Current (`r1281-1380`) | Verified Delta |
-| :--- | ---: | ---: | ---: |
-| Evolved BLC Primitives | 47 | **224** | **+177** |
-| Total Theories Indexed | 221,691 | **334,571** | **+112,880** |
-| Active Certified Algebraic Laws | 963 | **1,071** | **+108** |
-| Live Lean 4 Conjectures Proved / Refuted | — | **0 proved / 0 refuted** | See `evidence/conjectures.json` |
+| Metric | Previous (`r1280`) | Current (`r1281-1380`) | Verified Delta / Highlights |
+| :--- | ---: | ---: | :--- |
+| Evolved BLC Primitives | 47 | **224** | **+177** (**4.77×** Cambrian expansion) |
+| Total Theories Indexed | 221,691 | **334,571** | **+112,880** kept lossless theories |
+| Active Certified Algebraic Laws | 963 | **1,071** | **+108** verified laws |
+| FCA Galois Lattice | 20 concepts / 34 edges | **24 concepts / 40 edges** | Emerged: 17 arity-2 ops (`C20`), 13 cross-modal (`C22`), 13 lifted (`C23`) |
+| Live Conjectures (Proved / Refuted / Open) | — | **4 proved / 1 refuted / 9 open** | 1st live Lean 4.30.0 counterexample refutation (`L55`) |
+| File-World Lossless Compression | 0.4895 (`56.95M / 116.34M`) | **0.5814** (`157.18M / 270.36M`) | **2.32×** more raw multimodal bits ingested |
+| Multi-Hop Lifted Meta-Worlds | 0 | **16,483 worlds @ 0.4359** | `44.71M / 102.59M` bits (**2.29×** lossless) |
+| Geometric / Symmetry-Quotient Worlds | 0 | **5,224 worlds @ 0.3804** | `16.87M / 44.34M` bits (**2.63×** lossless) |
 
 ---
 
-## 2. Updated FCA Galois Concept Lattice (`r1281-1380`)
+## 2. Live Autonomous Conjecture-Refutation & Lean 4.30.0 Oracle Ledger (`r1281-1380`)
+
+Tested `14` algebraic conjectures across `224` evolved BLC primitives (**4 proved**, **1 refuted**, **9 open**; full machine-readable ledger in `evidence/conjectures.json`). Notably, Axiom's live Lean 4.30.0 falsification oracle automatically disproved candidate associativity of newly emerged primitive `L55` with an explicit minimal counterexample:
+
+| # | Conjecture | Verdict | Verifier | Counterexample |
+| :-: | :--- | :---: | :--- | :--- |
+| #1 | `∀x. L1(x, x) = x` | **proved** | `axiom-kernel/beta_eta` | — |
+| #2 | `∀x,y,z. L1(L1(x, y), z) = L1(x, L1(y, z))` | **proved** | `axiom-kernel/beta_eta` | — |
+| #3 | `∀x. L2(x, x) = x` | **proved** | `axiom-kernel/beta_eta` | — |
+| #4 | `∀x,y,z. L2(L2(x, y), z) = L2(x, L2(y, z))` | **proved** | `axiom-kernel/beta_eta` | — |
+| #14 | `∀x,y,z. L55(L55(x, y), z) = L55(x, L55(y, z))` | **oracle_refuted** | `lean4-refute/4.30.0` | `x=[false], y=[], z=[false, true]` |
+
+In parallel at the `r1281-1380` boundary, Axiom's Resource-Bounded Gödel Machine audited `167,000` training worlds (`1,816,283` search events) and accepted a strictly Pareto-dominating meta-search policy (`b3:8e2b59b971439ad590daee6bf37813646b0cdd171cb18c8e7dfdcc47d2386e57`, `fingerprint-specialist [10/10/35/45%]` with 5 fingerprint overrides), raising holdout efficiency from `931` to **`943 bits/Mstep`** (`1,623,309 -> 1,602,103` evaluation steps for `1,512` saved bits).
+
+---
+
+## 3. Updated FCA Galois Concept Lattice (`r1281-1380`)
 
 ```mermaid
 flowchart TD
@@ -78,7 +98,7 @@ Every covering edge in `evidence/ontology.json` is verified by `verifier/verify_
 
 ---
 
-## 3. Four-Layer Independent Verification
+## 4. Four-Layer Independent Verification
 
 ```bash
 ./verify.sh

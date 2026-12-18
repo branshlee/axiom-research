@@ -24,10 +24,9 @@ Every published paper directory `papers/NNNN-<slug>/` must pass all four indepen
 | ID | Title | Axiom Commit | Milestone | Lean 4 Theorems | Lossless Certs | Closure Status |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: |
 | **0001** | [Zero-LLM Algorithmic Scientific Discovery with Four-Layer Independently Verifiable Mathematical Closure](papers/0001-zero-llm-algorithmic-closure/PAPER.md) | `a694ac8` | `r1280` (`221,691` theories, `47` primitives) + Frontier Baseline | **21** (`0 sorry`) | **5/5** bit-exact (`1.13×–12.31×`) | ✓ Verified |
+| **0002** | [Evolutionary Milestone `r1281-1380` — Live Algorithmic Knowledge Growth & Formal Closure](papers/0002-milestone-r1281-1380/PAPER.md) | `dd8543f` | `r1281-1380` (`334,571` theories, `224` primitives, 1st Lean 4 refutation) | **21+** (`0 sorry`) | **5/5** bit-exact | ✓ Verified |
 
-| **0002** | [Evolutionary Milestone `r1281-1380` — Live Algorithmic Knowledge Growth & Formal Closure](papers/0002-milestone-r1281-1380/PAPER.md) | `dd8543f` | `r1281-1380` (`334,571` theories, `224` primitives) | **21+** (`0 sorry`) | **5/5** bit-exact | ✓ Verified |
-
-*Upcoming milestones: Paper #0002 will be automatically generated, locally closure-verified, and published upon completion of live pure-raw multimodal batch `r1281–1380` (197+ Cambrian evolved primitives + first live `axiom-a694ac8` Lean 4 conjecture & Gödel policy boundary).*
+*Upcoming milestones: Paper #0003 will be automatically generated, locally 4-layer closure-verified, and published upon completion of live pure-raw multimodal batch `r1381–1480` (224+ primitives + live Gödel evolved meta-search policy `b3:8e2b59b9...`).*
 
 ---
 
