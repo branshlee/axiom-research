@@ -1,0 +1,13 @@
+{
+  "schema": "axiom-research/provenance/v1",
+  "paper_id": "0002",
+  "slug": "0002-milestone-r1281-1380",
+  "published_utc": "2026-12-18T08:53:17Z",
+  "axiom_commit": "dd8543f",
+  "knowledge_milestone": "r1281-1380",
+  "lean_toolchain": "leanprover/lean4:v4.30.0",
+  "parent_paper_id": "0001",
+  "parent_manifest_sha256": "a31ea6e34ba3a0caa37f1af8855a4a9c635413c19c81c102174ad467d5bb0f50",
+  "manifest_file_count": 33,
+  "manifest_sha256": "737f02c56baf630e82ba373c0164763c00c86c37b653ea78ab73806e941334aa"
+}

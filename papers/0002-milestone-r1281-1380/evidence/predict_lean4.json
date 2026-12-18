@@ -1,0 +1,17 @@
+{
+  "target": "artifacts/lean4_corpus.raw (1593B, scale=1B)",
+  "scale_bytes": 1,
+  "horizon": 6,
+  "mean_entropy_bits": 0.0000,
+  "predicted_hex": "792073696d70",
+  "models": [
+    {"label": "grammar_cts", "math": "RePair-CFG + CTS-8", "mdl_bits": 1126, "posterior_pct": 100.0000},
+    {"label": "copy_lag1", "math": "lag_1", "mdl_bits": 3355, "posterior_pct": 0.0000},
+    {"label": "copy_lag2", "math": "lag_2", "mdl_bits": 3384, "posterior_pct": 0.0000},
+    {"label": "copy_lag4", "math": "lag_4", "mdl_bits": 3567, "posterior_pct": 0.0000},
+    {"label": "xor_lag1_lag4", "math": "lag_1 ⊕ lag_4", "mdl_bits": 3639, "posterior_pct": 0.0000},
+    {"label": "xor_lag1_lag2", "math": "lag_1 ⊕ lag_2", "mdl_bits": 3699, "posterior_pct": 0.0000},
+    {"label": "lin2_lag1_lag2", "math": "(2·lag_1 − lag_2) mod 256", "mdl_bits": 3885, "posterior_pct": 0.0000},
+    {"label": "add_lag1_lag2", "math": "(lag_1 + lag_2) mod 256", "mdl_bits": 3946, "posterior_pct": 0.0000}
+  ]
+}

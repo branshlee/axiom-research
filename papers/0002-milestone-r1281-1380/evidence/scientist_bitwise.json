@@ -1,0 +1,17 @@
+{
+  "lab": "builtin:bitwise",
+  "steps": 48,
+  "num_actions": 4,
+  "horizon": 3,
+  "total_reward": 254,
+  "early_mean_reward": 4.0833,
+  "late_mean_reward": 6.5000,
+  "early_mean_surprise_bits": 7.3659,
+  "late_mean_surprise_bits": 5.4773,
+  "regime_surprise_spikes": 24,
+  "causal_edges": [
+    {"cause": "state_t", "effect": "reward_t", "direction": "X->Y", "margin_bits": 62},
+    {"cause": "action_t", "effect": "delta_state_t", "direction": "indeterminate", "margin_bits": 0}
+  ],
+  "discovered_law": {"formula": "data", "baseline_bits": 519, "law_bits": 301, "gain_bits": 218}
+}

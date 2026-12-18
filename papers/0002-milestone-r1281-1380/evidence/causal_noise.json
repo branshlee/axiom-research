@@ -1,0 +1,17 @@
+{
+  "x": "noise_a.raw",
+  "y": "noise_b.raw",
+  "blocks": 256,
+  "scale": 1,
+  "direction": "indeterminate",
+  "k_x": 2049,
+  "k_y": 2049,
+  "k_y_given_x": 2050,
+  "k_x_given_y": 2050,
+  "forward_total": 4099,
+  "reverse_total": 4099,
+  "margin_bits": 0,
+  "threshold_bits": 12,
+  "forward_law": null,
+  "reverse_law": null
+}

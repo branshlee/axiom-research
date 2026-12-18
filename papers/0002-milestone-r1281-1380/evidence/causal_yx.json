@@ -1,0 +1,17 @@
+{
+  "x": "causal_y.raw",
+  "y": "causal_x.raw",
+  "blocks": 512,
+  "scale": 1,
+  "direction": "Y->X",
+  "k_x": 2503,
+  "k_y": 3113,
+  "k_y_given_x": 1453,
+  "k_x_given_y": 375,
+  "forward_total": 3956,
+  "reverse_total": 3488,
+  "margin_bits": -468,
+  "threshold_bits": 16,
+  "forward_law": null,
+  "reverse_law": null
+}

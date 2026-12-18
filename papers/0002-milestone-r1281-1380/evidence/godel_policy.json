@@ -1,0 +1,10 @@
+{
+  "train_worlds": 37,
+  "holdout_worlds": 10,
+  "train_events": 200,
+  "step_budget": 200000,
+  "accepted": true,
+  "persisted_id": "b3:f084668b03d7db405726e7d07a2cc355de5c7a8de093681f2b0fa92f221fce56",
+  "incumbent": {"shares": [12, 12, 50], "saved_bits": 7014, "steps": 2012778, "bits_per_million_steps": 3484},
+  "best_candidate": {"label": "fingerprint-specialist", "shares": [8, 8, 70], "saved_bits": 9258, "steps": 2008812, "bits_per_million_steps": 4608, "bucket_overrides": 4}
+}
