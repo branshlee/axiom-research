@@ -6,17 +6,23 @@ flowchart TD
   C4["C4: Concept[arity:0] (164 ops)"]
   C5["C5: Concept[UsesLibrary ∧ arity:0] (155 ops)"]
   C6["C6: Concept[RowProg ∧ arity:0] (151 ops)"]
-  C7["C7: Concept[arity:1] (36 ops)"]
-  C8["C8: Concept[RowProg ∧ arity:1] (34 ops)"]
-  C9["C9: Concept[ClosedTerm] (32 ops)"]
-  C10["C10: Closed Row Predictors (29 ops)"]
-  C11["C11: Concept[Domain:Table] (28 ops)"]
-  C12["C12: Concept[Domain:Table ∧ arity:0] (27 ops)"]
-  C13["C13: Concept[Domain:Table ∧ UsesLibrary] (26 ops)"]
-  C14["C14: Concept[Domain:Table ∧ RowProg ∧ arity:0] (25 ops)"]
-  C15["C15: Concept[UsesLibrary ∧ arity:1] (25 ops)"]
-  C16["C16: Concept[RowProg ∧ arity:2] (17 ops)"]
-  C17["C17: Concept[Commutative ∧ arity:0] (14 ops)"]
+  C7["C7: Concept[RowProg ∧ UsesLibrary ∧ arity:0] (144 ops)"]
+  C8["C8: Concept[arity:1] (36 ops)"]
+  C9["C9: Concept[RowProg ∧ arity:1] (34 ops)"]
+  C10["C10: Concept[ClosedTerm] (32 ops)"]
+  C11["C11: Closed Row Predictors (29 ops)"]
+  C12["C12: Concept[Domain:Table] (28 ops)"]
+  C13["C13: Concept[Domain:Table ∧ arity:0] (27 ops)"]
+  C14["C14: Concept[Domain:Table ∧ UsesLibrary] (26 ops)"]
+  C15["C15: Concept[Domain:Table ∧ RowProg ∧ arity:0] (25 ops)"]
+  C16["C16: Concept[Domain:Table ∧ UsesLibrary ∧ arity:0] (25 ops)"]
+  C17["C17: Concept[UsesLibrary ∧ arity:1] (25 ops)"]
+  C18["C18: Concept[Domain:Table ∧ RowProg ∧ UsesLibrary] (24 ops)"]
+  C19["C19: Concept[RowProg ∧ UsesLibrary ∧ arity:1] (24 ops)"]
+  C20["C20: Concept[RowProg ∧ arity:2] (17 ops)"]
+  C21["C21: Concept[Commutative ∧ arity:0] (14 ops)"]
+  C22["C22: Concept[CrossModal ∧ RowProg ∧ arity:0] (13 ops)"]
+  C23["C23: Concept[Domain:Lifted ∧ RowProg ∧ arity:0] (13 ops)"]
   C0 --> C1
   C0 --> C2
   C1 --> C3
@@ -26,20 +32,34 @@ flowchart TD
   C4 --> C5
   C1 --> C6
   C4 --> C6
-  C0 --> C7
-  C1 --> C8
-  C7 --> C8
-  C0 --> C9
-  C1 --> C10
-  C9 --> C10
-  C0 --> C11
-  C4 --> C12
-  C11 --> C12
-  C2 --> C13
-  C11 --> C13
-  C6 --> C14
+  C3 --> C7
+  C5 --> C7
+  C6 --> C7
+  C0 --> C8
+  C1 --> C9
+  C8 --> C9
+  C0 --> C10
+  C1 --> C11
+  C10 --> C11
+  C0 --> C12
+  C4 --> C13
+  C12 --> C13
+  C2 --> C14
   C12 --> C14
-  C2 --> C15
-  C7 --> C15
-  C1 --> C16
-  C4 --> C17
+  C6 --> C15
+  C13 --> C15
+  C5 --> C16
+  C13 --> C16
+  C14 --> C16
+  C2 --> C17
+  C8 --> C17
+  C7 --> C18
+  C15 --> C18
+  C16 --> C18
+  C3 --> C19
+  C9 --> C19
+  C17 --> C19
+  C1 --> C20
+  C4 --> C21
+  C6 --> C22
+  C6 --> C23

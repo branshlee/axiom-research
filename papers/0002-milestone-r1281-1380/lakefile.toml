@@ -1,0 +1,15 @@
+name = "axiom_paper_0002"
+version = "0.1.0"
+defaultTargets = ["LiveMilestoneConjectures", "ScottAlgebraicLaws", "UniversalBlcClosure"]
+
+[[lean_lib]]
+name = "LiveMilestoneConjectures"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "ScottAlgebraicLaws"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "UniversalBlcClosure"
+srcDir = "proofs"

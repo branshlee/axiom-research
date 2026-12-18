@@ -335,7 +335,7 @@ def decode_axc(data: bytes) -> bytes:
 # 4-Layer Paper Closure Verification
 # =============================================================================
 
-def verify_paper(paper_dir: Path) -> None:
+def verify_paper(paper_dir: Path) -> dict[str, Any]:
     print(f"=== Verifying 4-Layer Closure: {paper_dir.name} ===")
 
     # -------------------------------------------------------------------------
@@ -359,8 +359,19 @@ def verify_paper(paper_dir: Path) -> None:
         assert actual == digest, f"SHA-256 mismatch on {rel}: expected {digest}, got {actual}"
         manifest_entries[rel] = digest
 
-    # Ensure no unmanifested files exist inside proofs/, artifacts/, evidence/, PAPER.md
-    for sub in ("PAPER.md", "proofs", "artifacts", "evidence"):
+    # Ensure no unmanifested files exist inside the paper bundle
+    for sub in (
+        "PAPER.tex",
+        "PAPER.md",
+        "references.bib",
+        "lakefile.toml",
+        "lean-toolchain",
+        "ro-crate-metadata.json",
+        "proofs",
+        "figures",
+        "artifacts",
+        "evidence",
+    ):
         p = paper_dir / sub
         if p.is_file():
             assert sub in manifest_entries, f"unmanifested file: {sub}"
@@ -377,21 +388,80 @@ def verify_paper(paper_dir: Path) -> None:
     print(f"  [Layer 4 ✓] Cryptographic manifest verified ({len(manifest_entries)} files, root={prov['manifest_sha256'][:16]}...)")
 
     # -------------------------------------------------------------------------
-    # Layer 1: Formal Deductive Closure Audit (Lean 4 files, comment-stripped)
+    # Layer 1: Formal Deductive Closure & 1-to-1 Lean 4 Blueprint Audit
     # -------------------------------------------------------------------------
     lean_files = sorted((paper_dir / "proofs").glob("*.lean"))
     assert lean_files, "paper must contain at least one Lean 4 proof file"
     total_theorems = 0
+    declared_by_file: dict[str, set[str]] = {}
+    all_declared_theorems: set[str] = set()
     for lf in lean_files:
         src = lf.read_text()
         code_only = re.sub(r"/-.*?-/", "", src, flags=re.DOTALL)
         code_only = re.sub(r"--[^\n]*", "", code_only)
         for pat, label in FORBIDDEN_LEAN_PATTERNS:
             assert not re.search(pat, code_only), f"forbidden Lean escape hatch `{label}` in {lf.name}"
-        theorems = re.findall(r"(?m)^\s*theorem\s+([A-Za-z0-9_']+)", code_only)
-        assert theorems, f"no theorems found in {lf.name}"
-        total_theorems += len(theorems)
-    print(f"  [Layer 1 ✓] Formal Lean 4 static audit passed ({len(lean_files)} files, {total_theorems} theorems, 0 sorry/axiom/unsafe)")
+        ns_stack: list[str] = []
+        file_thms: set[str] = set()
+        for line in code_only.splitlines():
+            t = line.strip()
+            m_ns = re.match(r"^namespace\s+([A-Za-z0-9_.']+)", t)
+            if m_ns:
+                ns_stack.append(m_ns.group(1))
+                continue
+            m_end = re.match(r"^end\s+([A-Za-z0-9_.']+)", t)
+            if m_end and ns_stack and ns_stack[-1] == m_end.group(1):
+                ns_stack.pop()
+                continue
+            m_thm = re.match(r"^theorem\s+([A-Za-z0-9_']+)", t)
+            if m_thm:
+                name = m_thm.group(1)
+                qual = f"{'.'.join(ns_stack)}.{name}" if ns_stack else name
+                file_thms.add(name)
+                file_thms.add(qual)
+                all_declared_theorems.add(name)
+                all_declared_theorems.add(qual)
+                total_theorems += 1
+        assert file_thms, f"no theorems found in {lf.name}"
+        declared_by_file[f"proofs/{lf.name}"] = file_thms
+
+    # Blueprint 1-to-1 cross-check: PAPER.tex \lean{...} + evidence/blueprint.json <-> proofs/*.lean
+    bp_path = paper_dir / "evidence" / "blueprint.json"
+    tex_path = paper_dir / "PAPER.tex"
+    bp_verified = 0
+    if bp_path.is_file():
+        bp = json.loads(bp_path.read_text())
+        assert bp.get("schema") == "axiom-research/lean4-blueprint/v1"
+        assert bp.get("nodes"), "blueprint.json must list formal nodes"
+        for node in bp["nodes"]:
+            decl = node.get("lean_decl", "")
+            lfile = node.get("lean_file", "")
+            if decl:
+                assert lfile in declared_by_file, f"blueprint references missing Lean file {lfile}"
+                assert decl in declared_by_file[lfile], (
+                    f"blueprint declaration `{decl}` not found in `{lfile}`!"
+                )
+                bp_verified += 1
+    if tex_path.is_file():
+        tex_src = tex_path.read_text()
+        assert "\\documentclass" in tex_src and "\\begin{abstract}" in tex_src
+        assert "\\bibliography{references}" in tex_src
+        assert "/Users/" not in tex_src and "/home/" not in tex_src, "local path leak in PAPER.tex!"
+        assert (paper_dir / "references.bib").is_file(), "missing references.bib"
+        assert (paper_dir / "lakefile.toml").is_file(), "missing lakefile.toml"
+        assert (paper_dir / "lean-toolchain").is_file(), "missing lean-toolchain"
+        for m in re.finditer(r"\\lean\{([^}]+)\}", tex_src):
+            raw_list = m.group(1).replace("\\_", "_")
+            for decl in [d.strip() for d in raw_list.split(",") if d.strip()]:
+                if decl.startswith("#"):
+                    continue  # macro definition `\newcommand{\lean}[1]{... #1}`
+                assert decl in all_declared_theorems, (
+                    f"PAPER.tex \\lean{{{decl}}} does not resolve to any kernel-verified Lean 4 theorem!"
+                )
+    print(
+        f"  [Layer 1 ✓] Formal Lean 4 static + Blueprint audit passed "
+        f"({len(lean_files)} files, {total_theorems} theorems, {bp_verified} Blueprint 1-to-1 bindings, 0 sorry/axiom/unsafe)"
+    )
 
     # -------------------------------------------------------------------------
     # Layer 2: Lossless Algorithmic Information (MDL) Bit-Exact Reconstruction
@@ -488,23 +558,51 @@ def verify_paper(paper_dir: Path) -> None:
             "Gödel gate requires non-regressing bits/Mstep efficiency!"
         )
 
+    # 3g. Vector Figures & FAIR RO-Crate 1.1 Academic Metadata Closure
+    roc_path = paper_dir / "ro-crate-metadata.json"
+    if roc_path.is_file():
+        roc = json.loads(roc_path.read_text())
+        assert roc.get("@context") == "https://w3id.org/ro/crate/1.1/context"
+        graph_ids = {item.get("@id") for item in roc.get("@graph", [])}
+        assert "ro-crate-metadata.json" in graph_ids and "./" in graph_ids
+        assert "PAPER.tex" in graph_ids and "references.bib" in graph_ids
+    for svg_name in ("galois_lattice.svg", "blueprint_graph.svg"):
+        sp = paper_dir / "figures" / svg_name
+        if sp.is_file():
+            svg_txt = sp.read_text()
+            assert svg_txt.startswith("<svg ") and "</svg>" in svg_txt, f"malformed SVG {svg_name}"
+
     print(
         f"  [Layer 3 ✓] Semantic, Galois ({len(concepts)} concepts, {edge_count} Hasse edges), "
         f"Symmetry, Causal AMC (+{c_xy['margin_bits']}/-{abs(c_yx['margin_bits'])} bits, noise=indeterminate), "
-        f"Active Scientist, Gödel Policy (+{godel['best_candidate']['saved_bits'] - godel['incumbent']['saved_bits']} holdout bits) & Grammar-CTS verified!"
+        f"Active Scientist, Gödel Policy (+{godel['best_candidate']['saved_bits'] - godel['incumbent']['saved_bits']} holdout bits), "
+        f"Grammar-CTS, Vector SVGs & FAIR RO-Crate verified!"
     )
+    return prov
 
 
 def main() -> int:
     root = Path(__file__).resolve().parent.parent
     targets = [Path(p) for p in sys.argv[1:]] if len(sys.argv) > 1 else sorted((root / "papers").iterdir())
-    papers = [p for p in targets if p.is_dir() and (p / "PAPER.md").is_file()]
+    papers = [p for p in targets if p.is_dir() and ((p / "PAPER.tex").is_file() or (p / "PAPER.md").is_file())]
     if not papers:
         print("No paper directories found to verify.", file=sys.stderr)
         return 1
+    prev_prov: dict[str, Any] | None = None
     for p in papers:
-        verify_paper(p)
-    print(f"\nALL CLOSURE CHECKS PASSED FOR {len(papers)} PAPER(S) [ZERO-TRUST VERIFIED].")
+        prov = verify_paper(p)
+        if prev_prov is not None and len(sys.argv) == 1:
+            assert prov.get("parent_paper_id") == prev_prov.get("paper_id"), (
+                f"hash-chain parent_paper_id mismatch on {p.name}"
+            )
+            assert prov.get("parent_manifest_sha256") == prev_prov.get("manifest_sha256"), (
+                f"hash-chain parent_manifest_sha256 mismatch on {p.name}!"
+            )
+        prev_prov = prov
+    cff = root / "CITATION.cff"
+    if cff.is_file():
+        assert "cff-version:" in cff.read_text(), "malformed CITATION.cff"
+    print(f"\nALL CLOSURE CHECKS PASSED FOR {len(papers)} PAPER(S) [ZERO-TRUST + HASH-CHAIN VERIFIED].")
     return 0
 
 

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 612" width="1296" height="612" role="img" aria-label="Axiom FCA Galois Concept Lattice">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1296" height="612" fill="#ffffff"/>
+  <text x="648.0" y="28" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#0f172a">Axiom FCA Galois Concept Lattice (47 Primitives, 20 Concepts)</text>
+  <path d="M 648.0 104.0 C 648.0 133.0, 339.0 133.0, 339.0 162.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 648.0 104.0 C 648.0 133.0, 545.0 133.0, 545.0 162.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 339.0 208.0 C 339.0 237.0, 133.0 237.0, 133.0 266.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 545.0 208.0 C 545.0 237.0, 133.0 237.0, 133.0 266.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 648.0 104.0 C 648.0 133.0, 751.0 133.0, 751.0 162.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 339.0 208.0 C 339.0 237.0, 339.0 237.0, 339.0 266.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 751.0 208.0 C 751.0 237.0, 339.0 237.0, 339.0 266.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 545.0 208.0 C 545.0 237.0, 545.0 237.0, 545.0 266.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 751.0 208.0 C 751.0 237.0, 545.0 237.0, 545.0 266.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 133.0 312.0 C 133.0 341.0, 339.0 341.0, 339.0 370.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 339.0 312.0 C 339.0 341.0, 339.0 341.0, 339.0 370.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 545.0 312.0 C 545.0 341.0, 339.0 341.0, 339.0 370.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 648.0 104.0 C 648.0 133.0, 957.0 133.0, 957.0 162.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 339.0 208.0 C 339.0 237.0, 751.0 237.0, 751.0 266.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 957.0 208.0 C 957.0 237.0, 751.0 237.0, 751.0 266.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 545.0 208.0 C 545.0 237.0, 957.0 237.0, 957.0 266.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 957.0 208.0 C 957.0 237.0, 957.0 237.0, 957.0 266.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 339.0 312.0 C 339.0 341.0, 545.0 341.0, 545.0 370.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 751.0 312.0 C 751.0 341.0, 545.0 341.0, 545.0 370.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 133.0 312.0 C 133.0 341.0, 751.0 341.0, 751.0 370.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 751.0 312.0 C 751.0 341.0, 751.0 341.0, 751.0 370.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 957.0 312.0 C 957.0 341.0, 751.0 341.0, 751.0 370.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 339.0 416.0 C 339.0 445.0, 442.0 445.0, 442.0 474.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 545.0 416.0 C 545.0 445.0, 442.0 445.0, 442.0 474.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 751.0 416.0 C 751.0 445.0, 442.0 445.0, 442.0 474.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 339.0 208.0 C 339.0 237.0, 1163.0 237.0, 1163.0 266.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 133.0 312.0 C 133.0 341.0, 957.0 341.0, 957.0 370.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 1163.0 312.0 C 1163.0 341.0, 957.0 341.0, 957.0 370.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 545.0 416.0 C 545.0 445.0, 648.0 445.0, 648.0 474.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 442.0 520.0 C 442.0 497.0, 854.0 497.0, 854.0 474.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path d="M 648.0 520.0 C 648.0 497.0, 854.0 497.0, 854.0 474.0" fill="none" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <rect x="554.0" y="58.0" width="188.0" height="46.0" rx="6" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/>
+  <text x="648.0" y="76.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">C0: 47 ops</text>
+  <text x="648.0" y="93.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">Universal Top Concept</text>
+  <rect x="245.0" y="162.0" width="188.0" height="46.0" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="339.0" y="180.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">C1: 44 ops</text>
+  <text x="339.0" y="197.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">arity:0</text>
+  <rect x="451.0" y="162.0" width="188.0" height="46.0" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="545.0" y="180.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">C2: 42 ops</text>
+  <text x="545.0" y="197.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">UsesLibrary</text>
+  <rect x="39.0" y="266.0" width="188.0" height="46.0" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="133.0" y="284.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">C3: 40 ops</text>
+  <text x="133.0" y="301.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">UsesLibrary ∧ arity:0</text>
+  <rect x="657.0" y="162.0" width="188.0" height="46.0" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="751.0" y="180.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">C4: 32 ops</text>
+  <text x="751.0" y="197.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">RowProg</text>
+  <rect x="245.0" y="266.0" width="188.0" height="46.0" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="339.0" y="284.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">C5: 31 ops</text>
+  <text x="339.0" y="301.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">RowProg ∧ arity:0</text>
+  <rect x="451.0" y="266.0" width="188.0" height="46.0" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="545.0" y="284.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">C6: 30 ops</text>
+  <text x="545.0" y="301.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">RowProg ∧ UsesLibrary</text>
+  <rect x="245.0" y="370.0" width="188.0" height="46.0" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="339.0" y="388.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">C7: 29 ops</text>
+  <text x="339.0" y="405.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">RowProg ∧ UsesLibrary ∧ ari…</text>
+  <rect x="863.0" y="162.0" width="188.0" height="46.0" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="957.0" y="180.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">C8: 24 ops</text>
+  <text x="957.0" y="197.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">Domain:Table</text>
+  <rect x="657.0" y="266.0" width="188.0" height="46.0" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="751.0" y="284.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">C9: 23 ops</text>
+  <text x="751.0" y="301.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">Domain:Table ∧ arity:0</text>
+  <rect x="863.0" y="266.0" width="188.0" height="46.0" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="957.0" y="284.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">C10: 22 ops</text>
+  <text x="957.0" y="301.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">Domain:Table ∧ UsesLibrary</text>
+  <rect x="451.0" y="370.0" width="188.0" height="46.0" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="545.0" y="388.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">C11: 21 ops</text>
+  <text x="545.0" y="405.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">Domain:Table ∧ RowProg ∧ ar…</text>
+  <rect x="657.0" y="370.0" width="188.0" height="46.0" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="751.0" y="388.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">C12: 21 ops</text>
+  <text x="751.0" y="405.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">Domain:Table ∧ UsesLibrary …</text>
+  <rect x="348.0" y="474.0" width="188.0" height="46.0" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="442.0" y="492.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">C13: 20 ops</text>
+  <text x="442.0" y="509.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">Domain:Table ∧ RowProg ∧ Us…</text>
+  <rect x="1069.0" y="266.0" width="188.0" height="46.0" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="1163.0" y="284.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#115e59">C14: 14 ops</text>
+  <text x="1163.0" y="301.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">Commutative ∧ arity:0</text>
+  <rect x="863.0" y="370.0" width="188.0" height="46.0" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="957.0" y="388.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#115e59">C15: 13 ops</text>
+  <text x="957.0" y="405.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">Commutative ∧ UsesLibrary ∧…</text>
+  <rect x="554.0" y="474.0" width="188.0" height="46.0" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="648.0" y="492.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">C16: 9 ops</text>
+  <text x="648.0" y="509.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">Core Reusable Hubs</text>
+  <rect x="760.0" y="474.0" width="188.0" height="46.0" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+  <text x="854.0" y="492.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">C17: 8 ops</text>
+  <text x="854.0" y="509.0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">Core Reusable Hubs</text>
+</svg>

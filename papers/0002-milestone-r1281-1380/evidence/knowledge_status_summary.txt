@@ -2,7 +2,7 @@ worlds 604056
 theories 334571
 unanswered 5707
 nothing-to-explain 113379
-... (334571 theories summarized) ...
+... (334,571 theories summarized) ...
 proposer template:nasa-gistemp-GLB.Ts+dSST.csv-62@8/5bd06fa68be6a4bd6b893386f53547bfc08caaa1688bb6c3c679ab6296567b53 parents 0
 proposer template:nasa-gistemp-GLB.Ts+dSST.csv-62@9/6679b9d4d45c75fa3d55e440fc355a4c744546b3b42e19befe258e94d34bb38b parents 0
 proposer template:nasa-gistemp-GLB.Ts+dSST.csv-62@9/6679b9d4d45c75fa3d55e440fc355a4c744546b3b42e19befe258e94d34bb38b/e8c362c95264b284299245b9d426e5b7120cc229430fc4c9c60cefabaf48b12a parents 0

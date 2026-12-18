@@ -1,0 +1,11 @@
+{
+  "schema": "axiom-research/lean4-blueprint/v1",
+  "paper_id": "0001",
+  "milestone": "r1280",
+  "lean_toolchain": "leanprover/lean4:v4.30.0",
+  "lean_files": ["proofs/ScottAlgebraicLaws.lean", "proofs/UniversalBlcClosure.lean"],
+  "nodes": [
+    {"id": "mod:ScottAlgebraicLaws", "kind": "foundation_module", "status": "proved", "latex_label": "prop:foundation", "lean_file": "proofs/ScottAlgebraicLaws.lean", "lean_decl": "AxiomPaper0001.not_involution", "statement": "14 kernel theorems", "verifier": "lean4-kernel/4.30.0", "counterexample": "", "depends_on": []},
+    {"id": "mod:UniversalBlcClosure", "kind": "foundation_module", "status": "proved", "latex_label": "prop:foundation", "lean_file": "proofs/UniversalBlcClosure.lean", "lean_decl": "AxiomBLCKernel.blc_skk_eq_i", "statement": "7 kernel theorems", "verifier": "lean4-kernel/4.30.0", "counterexample": "", "depends_on": []}
+  ]
+}

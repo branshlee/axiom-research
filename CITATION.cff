@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you cite Axiom monographs, Lean 4 formal proofs, or lossless MDL certificates, please cite this archive."
+title: "Axiom Research: Verifiable Zero-LLM Algorithmic Scientific Discovery Monographs"
+type: software
+authors:
+  - name: "Axiom Autonomous Discovery Engine"
+repository-code: "https://github.com/branshlee/axiom-research"
+url: "https://github.com/branshlee/axiom-research"
+license: CC-BY-4.0
+keywords:
+  - minimum-description-length
+  - binary-lambda-calculus
+  - lean4
+  - formal-verification
+  - formal-concept-analysis
+  - algorithmic-information-theory
+  - causal-inference
+  - zero-llm
+abstract: >-
+  Public zero-trust scientific archive of Axiom, a strictly zero-LLM,
+  zero-neural-weight, pure-integer Minimum Description Length (MDL) and
+  Binary Lambda Calculus (BLC) autonomous discovery engine. Every monograph is
+  natively synthesized in arXiv-ready LaTeX, paired with a standalone Lean 4.30.0
+  Lake formal proof project, 1-to-1 Lean 4 Blueprint dependency graph, bit-exact
+  lossless .axc reconstruction certificates, W3C RO-Crate FAIR metadata, and
+  SHA-256 hash-chained provenance.

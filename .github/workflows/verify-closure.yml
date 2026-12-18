@@ -1,13 +1,16 @@
-name: Verify 4-Layer Scientific Closure
+name: Verify 4-Layer Closure & Build Academic PDFs
 
 on:
   push:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: write
+
 jobs:
-  verify-closure:
-    name: Lean 4 Formal Proofs + Zero-Trust Lossless MDL Closure
+  verify-and-publish:
+    name: Lean 4.30.0 Lake + Zero-Trust MDL/Blueprint Closure + Tectonic PDF & arXiv Bundles
     runs-on: ubuntu-latest
     steps:
       - name: Checkout axiom-research
@@ -18,7 +21,78 @@ jobs:
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.30.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Run full 4-layer zero-trust closure verification
+      - name: Install Tectonic (pure-Rust LaTeX/BibTeX PDF compiler)
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          mv tectonic "$HOME/.local/bin/tectonic"
+          chmod +x "$HOME/.local/bin/tectonic"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/tectonic" --version
+
+      - name: Run full 4-layer zero-trust closure verification (Lean 4 + Lake + MDL + Blueprint + RO-Crate)
         run: |
           chmod +x ./verify.sh
           ./verify.sh
+
+      - name: Compile publication-grade PDFs and arXiv source bundles
+        run: |
+          mkdir -p dist
+          for d in papers/*/; do
+            slug="$(basename "$d")"
+            pid="$(python3 -c "import json; print(json.load(open('$d/PROVENANCE.json'))['paper_id'])")"
+            ms="$(python3 -c "import json; print(json.load(open('$d/PROVENANCE.json'))['knowledge_milestone'])")"
+            pdf_name="Axiom-Paper-${pid}-${ms}.pdf"
+            bundle_name="Axiom-Paper-${pid}-${ms}-arxiv-bundle.tar.gz"
+
+            echo "=== Compiling $slug -> dist/$pdf_name ==="
+            (
+              cd "$d"
+              tectonic -X compile PAPER.tex
+              mv PAPER.pdf "../../dist/$pdf_name"
+            )
+
+            echo "=== Packaging arXiv submission bundle dist/$bundle_name ==="
+            tar -czf "dist/$bundle_name" \
+              -C "$d" \
+              PAPER.tex \
+              references.bib \
+              proofs \
+              figures \
+              lakefile.toml \
+              lean-toolchain \
+              ro-crate-metadata.json \
+              PROVENANCE.json \
+              MANIFEST.sha256
+          done
+          ls -lh dist/
+
+      - name: Upload compiled PDFs and arXiv bundles as CI artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: axiom-monographs-pdf-and-arxiv
+          path: dist/*
+
+      - name: Publish reproducible CI-compiled PDFs & arXiv bundles to GitHub Releases
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for d in papers/*/; do
+            pid="$(python3 -c "import json; print(json.load(open('$d/PROVENANCE.json'))['paper_id'])")"
+            ms="$(python3 -c "import json; print(json.load(open('$d/PROVENANCE.json'))['knowledge_milestone'])")"
+            sha="$(python3 -c "import json; print(json.load(open('$d/PROVENANCE.json'))['manifest_sha256'])")"
+            tag="paper-${pid}"
+            pdf_file="dist/Axiom-Paper-${pid}-${ms}.pdf"
+            bundle_file="dist/Axiom-Paper-${pid}-${ms}-arxiv-bundle.tar.gz"
+            notes="Reproducibly compiled in public GitHub Actions CI directly from signed LaTeX source \`papers/$(basename "$d")/PAPER.tex\` after passing Lean 4.30.0 kernel + Lake build + 4-layer zero-trust closure verification.\n\n- **Milestone**: \`${ms}\`\n- **Manifest SHA-256**: \`${sha}\`\n- **Lean 4 Toolchain**: \`leanprover/lean4:v4.30.0\`"
+
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release upload "$tag" "$pdf_file" "$bundle_file" --clobber
+              gh release edit "$tag" --notes "$(printf '%b' "$notes")"
+            else
+              gh release create "$tag" "$pdf_file" "$bundle_file" \
+                --title "Axiom Monograph #${pid} — Milestone ${ms}" \
+                --notes "$(printf '%b' "$notes")"
+            fi
+          done

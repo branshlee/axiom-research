@@ -1,0 +1,11 @@
+name = "axiom_paper_0001"
+version = "0.1.0"
+defaultTargets = ["ScottAlgebraicLaws", "UniversalBlcClosure"]
+
+[[lean_lib]]
+name = "ScottAlgebraicLaws"
+srcDir = "proofs"
+
+[[lean_lib]]
+name = "UniversalBlcClosure"
+srcDir = "proofs"

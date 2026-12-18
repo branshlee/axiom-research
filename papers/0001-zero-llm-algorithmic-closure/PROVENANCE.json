@@ -1,13 +1,17 @@
 {
-  "schema": "axiom-research/provenance/v1",
+  "schema": "axiom-research/provenance/v2",
   "paper_id": "0001",
   "slug": "0001-zero-llm-algorithmic-closure",
-  "published_utc": "2026-12-17T05:11:36Z",
-  "axiom_commit": "a694ac8",
+  "published_utc": "2026-12-17T00:00:00Z",
+  "generator": "axiom publish (native pure-Rust zero-LLM)",
+  "axiom_commit": "a8baf8a",
   "knowledge_milestone": "r1280",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
+  "latex_source": "PAPER.tex",
+  "blueprint": "evidence/blueprint.json",
+  "ro_crate": "ro-crate-metadata.json",
   "parent_paper_id": null,
   "parent_manifest_sha256": null,
-  "manifest_file_count": 33,
-  "manifest_sha256": "a31ea6e34ba3a0caa37f1af8855a4a9c635413c19c81c102174ad467d5bb0f50"
+  "manifest_file_count": 42,
+  "manifest_sha256": "252c6b7f41337b9b95a8c6ff50a97303264d07b0baaeb24758adf8c2bf7b751f"
 }

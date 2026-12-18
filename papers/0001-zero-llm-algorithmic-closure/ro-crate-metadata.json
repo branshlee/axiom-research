@@ -1,0 +1,27 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      "@id": "ro-crate-metadata.json",
+      "conformsTo": {"@id": "https://w3id.org/ro/crate/1.1"},
+      "about": {"@id": "./"}
+    },
+    {
+      "@id": "./",
+      "@type": ["Dataset", "ScholarlyArticle"],
+      "name": "Axiom Monograph #0001: Evolutionary Milestone r1280 (47 Primitives, 221,691 Theories)",
+      "description": "Zero-LLM pure-integer MDL & Binary Lambda Calculus autonomous scientific discovery monograph generated natively by Axiom (a8baf8a) with four-layer independent verification (Lean 4.30.0 kernel proofs & refutations, bit-exact lossless .axc certificates, FCA Galois lattice closure, and SHA-256 hash-chained provenance). Proved: 0, Refuted: 0, Open: 0.",
+      "datePublished": "2026-12-17",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": {"@type": "Organization", "name": "Axiom Autonomous Discovery Engine", "url": "https://github.com/branshlee/axiom-research"},
+      "keywords": ["Minimum Description Length", "Binary Lambda Calculus", "Lean 4", "Formal Concept Analysis", "Algorithmic Information Theory", "Zero-LLM Scientific Discovery"],
+      "hasPart": [{"@id": "PAPER.tex"}, {"@id": "PAPER.md"}, {"@id": "references.bib"}, {"@id": "lakefile.toml"}, {"@id": "lean-toolchain"}, {"@id": "figures/galois_lattice.svg"}, {"@id": "figures/blueprint_graph.svg"}, {"@id": "evidence/blueprint.json"}, {"@id": "evidence/ontology.json"}, {"@id": "evidence/conjectures.json"}, {"@id": "MANIFEST.sha256"}, {"@id": "PROVENANCE.json"}, {"@id": "proofs/ScottAlgebraicLaws.lean"}, {"@id": "proofs/UniversalBlcClosure.lean"}]
+    },
+    {"@id": "PAPER.tex", "@type": "File", "encodingFormat": "application/x-tex", "name": "arXiv-ready LaTeX monograph source"},
+    {"@id": "references.bib", "@type": "File", "encodingFormat": "application/x-bibtex", "name": "BibTeX bibliography"},
+    {"@id": "evidence/blueprint.json", "@type": "File", "encodingFormat": "application/json", "name": "Lean 4 Blueprint 1-to-1 declaration graph"},
+    {"@id": "figures/galois_lattice.svg", "@type": "File", "encodingFormat": "image/svg+xml", "name": "FCA Galois Concept Lattice vector figure"},
+    {"@id": "figures/blueprint_graph.svg", "@type": "File", "encodingFormat": "image/svg+xml", "name": "Lean 4 Blueprint vector dependency graph"}
+  ]
+}
