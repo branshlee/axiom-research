@@ -1,8 +1,8 @@
-worlds 604056
-theories 334571
-unanswered 5707
-nothing-to-explain 113379
-... (334,571 theories summarized) ...
+entry b3:cdef2f682653713a513e6d6d35ba3ff1140020e7acf5fe8c0f28daba0389b58b (109 172)
+entry b3:7d591dc74332896171241d4ac7b054712525fb2a881706abfdaa91daf2561150 (140 180)
+entry b3:e38ee2540aa1db015667dc85b6c149bd482f2d7562d7f3ab47c598e20b3d232c (67 38)
+entry b3:130a5ea0134813d8d60a9296154af2a4e375c4e8b1083c0b132c8544431befc5 (109 173)
+... (individual world-theory lines omitted) ...
 proposer template:nasa-gistemp-GLB.Ts+dSST.csv-62@8/5bd06fa68be6a4bd6b893386f53547bfc08caaa1688bb6c3c679ab6296567b53 parents 0
 proposer template:nasa-gistemp-GLB.Ts+dSST.csv-62@9/6679b9d4d45c75fa3d55e440fc355a4c744546b3b42e19befe258e94d34bb38b parents 0
 proposer template:nasa-gistemp-GLB.Ts+dSST.csv-62@9/6679b9d4d45c75fa3d55e440fc355a4c744546b3b42e19befe258e94d34bb38b/e8c362c95264b284299245b9d426e5b7120cc229430fc4c9c60cefabaf48b12a parents 0

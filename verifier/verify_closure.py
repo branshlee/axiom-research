@@ -481,7 +481,28 @@ def verify_paper(paper_dir: Path) -> dict[str, Any]:
         assert c["cert_bits"] < c["raw_bits"], f"certificate {c['name']} failed strict MDL compression!"
         decoded = decode_axc(cert_bytes)
         assert decoded == raw_bytes, f"BIT-EXACT RECONSTRUCTION FAILED on {c['name']}!"
-    print(f"  [Layer 2 ✓] Lossless bit-exact reconstruction verified ({len(certs)}/{len(certs)} certificates: D4, Z_256, Noether, pure BLC, Re-Pair SLP)")
+    print(f"  [Layer 2 ✓] Lossless bit-exact reconstruction verified ({len(certs)}/{len(certs)} baseline certificates: D4, Z_256, Noether, pure BLC, Re-Pair SLP)")
+
+    live_certs_path = paper_dir / "evidence" / "live_mdl_certificates.json"
+    if live_certs_path.is_file():
+        live_certs = json.loads(live_certs_path.read_text())
+        assert live_certs, "live_mdl_certificates.json must be non-empty when present"
+        for c in live_certs:
+            raw_path = paper_dir / c["raw_file"]
+            cert_path = paper_dir / c["cert_file"]
+            raw_bytes = raw_path.read_bytes()
+            cert_bytes = cert_path.read_bytes()
+            assert sha256_bytes(raw_bytes) == c["raw_sha256"], f"live raw hash mismatch on {c['name']}"
+            assert sha256_bytes(cert_bytes) == c["cert_sha256"], f"live cert hash mismatch on {c['name']}"
+            assert len(raw_bytes) * 8 == c["raw_bits"]
+            assert len(cert_bytes) * 8 == c["cert_bits"]
+            assert c["cert_bits"] < c["raw_bits"], f"live certificate {c['name']} failed strict MDL compression!"
+            decoded = decode_axc(cert_bytes)
+            assert decoded == raw_bytes, f"LIVE BIT-EXACT RECONSTRUCTION FAILED on {c['name']}!"
+        print(
+            f"  [Layer 2B ✓] Live real-world bit-exact reconstruction verified "
+            f"({len(live_certs)}/{len(live_certs)} milestone domain .axc certificates!)"
+        )
 
     # -------------------------------------------------------------------------
     # Layer 3: Semantic, Galois Ontology, Symmetry, Causal AMC & Active Science
@@ -566,11 +587,21 @@ def verify_paper(paper_dir: Path) -> dict[str, Any]:
         graph_ids = {item.get("@id") for item in roc.get("@graph", [])}
         assert "ro-crate-metadata.json" in graph_ids and "./" in graph_ids
         assert "PAPER.tex" in graph_ids and "references.bib" in graph_ids
-    for svg_name in ("galois_lattice.svg", "blueprint_graph.svg"):
+    for svg_name in ("galois_lattice.svg", "blueprint_graph.svg", "domain_compression.svg"):
         sp = paper_dir / "figures" / svg_name
         if sp.is_file():
             svg_txt = sp.read_text()
             assert svg_txt.startswith("<svg ") and "</svg>" in svg_txt, f"malformed SVG {svg_name}"
+
+    emp_path = ev / "empirical_findings.json"
+    if emp_path.is_file():
+        emp = json.loads(emp_path.read_text())
+        assert emp.get("schema") == "axiom-research/empirical-findings/v1"
+        assert emp.get("distinct_domains", 0) >= 1 and emp.get("total_real_saved_bits", 0) > 0
+        for cf in emp.get("causal_findings", []):
+            assert cf["forward_total"] == cf["k_x"] + cf["k_y_given_x"]
+            assert cf["reverse_total"] == cf["k_y"] + cf["k_x_given_y"]
+            assert cf["margin_bits"] == cf["reverse_total"] - cf["forward_total"]
 
     print(
         f"  [Layer 3 ✓] Semantic, Galois ({len(concepts)} concepts, {edge_count} Hasse edges), "
