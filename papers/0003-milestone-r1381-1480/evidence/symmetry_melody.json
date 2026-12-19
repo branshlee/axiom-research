@@ -1,0 +1,13 @@
+{
+  "label": "melody_shift7.raw",
+  "bytes": 160,
+  "scale": 1,
+  "blocks": 160,
+  "geometric_strides": [6, 5, 3],
+  "raw_cts8_bits": 1186,
+  "best_reduced_bits": 106,
+  "best_gain_bits": 1080,
+  "findings": [
+    {"tag": "Z256:shift(lag=8,delta=+7)", "conservation": false, "fidelity_q10": 1024, "background_q10": 33, "exact_matches": 152, "witnesses": 152, "reduced_bits": 106, "gain_bits": 1080}
+  ]
+}

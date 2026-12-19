@@ -1,0 +1,22 @@
+{
+  "library_size": 239,
+  "proved": 4,
+  "refuted": 1,
+  "open": 9,
+  "results": [
+    {"statement": "∀x. L1(x, x) = x", "status": "proved", "verifier": "axiom-kernel/beta_eta", "counterexample": ""},
+    {"statement": "∀x,y,z. L1(L1(x, y), z) = L1(x, L1(y, z))", "status": "proved", "verifier": "axiom-kernel/beta_eta", "counterexample": ""},
+    {"statement": "∀x. L2(x, x) = x", "status": "proved", "verifier": "axiom-kernel/beta_eta", "counterexample": ""},
+    {"statement": "∀x,y,z. L2(L2(x, y), z) = L2(x, L2(y, z))", "status": "proved", "verifier": "axiom-kernel/beta_eta", "counterexample": ""},
+    {"statement": "∀x. L39(x, x) = x", "status": "open_conjecture", "verifier": "empirical-16probe", "counterexample": ""},
+    {"statement": "∀x,y,z. L39(L39(x, y), z) = L39(x, L39(y, z))", "status": "open_conjecture", "verifier": "empirical-16probe", "counterexample": ""},
+    {"statement": "∀x. L41(x, x) = x", "status": "open_conjecture", "verifier": "empirical-16probe", "counterexample": ""},
+    {"statement": "∀x,y,z. L41(L41(x, y), z) = L41(x, L41(y, z))", "status": "open_conjecture", "verifier": "empirical-16probe", "counterexample": ""},
+    {"statement": "∀x. L42(x, x) = x", "status": "open_conjecture", "verifier": "empirical-16probe", "counterexample": ""},
+    {"statement": "∀x,y,z. L42(L42(x, y), z) = L42(x, L42(y, z))", "status": "open_conjecture", "verifier": "empirical-16probe", "counterexample": ""},
+    {"statement": "∀x. L43(x, x) = x", "status": "open_conjecture", "verifier": "empirical-16probe", "counterexample": ""},
+    {"statement": "∀x,y,z. L43(L43(x, y), z) = L43(x, L43(y, z))", "status": "open_conjecture", "verifier": "empirical-16probe", "counterexample": ""},
+    {"statement": "∀x,y,z. L46(L46(x, y), z) = L46(x, L46(y, z))", "status": "open_conjecture", "verifier": "empirical-16probe", "counterexample": ""},
+    {"statement": "∀x,y,z. L55(L55(x, y), z) = L55(x, L55(y, z))", "status": "oracle_refuted", "verifier": "lean4-refute/4.30.0", "counterexample": "x=[false], y=[], z=[false, true]"}
+  ]
+}

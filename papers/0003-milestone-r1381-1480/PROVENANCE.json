@@ -1,0 +1,17 @@
+{
+  "schema": "axiom-research/provenance/v2",
+  "paper_id": "0003",
+  "slug": "0003-milestone-r1381-1480",
+  "published_utc": "2026-12-19T00:00:00Z",
+  "generator": "axiom publish (native pure-Rust zero-LLM)",
+  "axiom_commit": "155dced",
+  "knowledge_milestone": "r1381-1480",
+  "lean_toolchain": "leanprover/lean4:v4.30.0",
+  "latex_source": "PAPER.tex",
+  "blueprint": "evidence/blueprint.json",
+  "ro_crate": "ro-crate-metadata.json",
+  "parent_paper_id": "0002",
+  "parent_manifest_sha256": "ed4fc19b1e63878c7ccc35a3c8f1607c34d2b2f0c7730093a5a283cea3f36979",
+  "manifest_file_count": 62,
+  "manifest_sha256": "d8c4d1f343ac3237ccf0bad7c1b3909db9462ad780689af4d6e148aa91b60b23"
+}

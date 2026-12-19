@@ -1,0 +1,25 @@
+theorem law_00 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_01 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_02 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_03 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_04 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_05 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_06 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_07 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_08 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_09 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_10 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_11 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_12 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_13 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_14 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_15 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_16 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_17 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_18 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_19 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_20 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_21 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_22 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_23 (x y : List Bool) : xor x y = xor y x := by simp
+theorem law_99 (x y : List Bool) : xor x y = xor y x := b

@@ -1,0 +1,14 @@
+{
+  "label": "mirror16.raw",
+  "bytes": 256,
+  "scale": 1,
+  "blocks": 256,
+  "geometric_strides": [],
+  "raw_cts8_bits": 2041,
+  "best_reduced_bits": 1073,
+  "best_gain_bits": 968,
+  "findings": [
+    {"tag": "D4:reflect_x(W=16)", "conservation": false, "fidelity_q10": 1024, "background_q10": 42, "exact_matches": 128, "witnesses": 128, "reduced_bits": 1073, "gain_bits": 968},
+    {"tag": "Noether:xor_parity(W=16,C=0x00)", "conservation": true, "fidelity_q10": 1024, "background_q10": 4, "exact_matches": 16, "witnesses": 16, "reduced_bits": 1954, "gain_bits": 87}
+  ]
+}

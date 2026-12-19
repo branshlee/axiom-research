@@ -1,0 +1,72 @@
+[
+  {
+    "name": "mirror16",
+    "mechanism": "D4 horizontal mirror quotient (mode 0x01)",
+    "raw_file": "artifacts/mirror16.raw",
+    "cert_file": "artifacts/mirror16.axc",
+    "raw_bytes": 256,
+    "raw_bits": 2048,
+    "cert_bytes": 132,
+    "cert_bits": 1056,
+    "saved_bits": 992,
+    "compression_ratio": 0.5156,
+    "raw_sha256": "f2014b8e8d05f82e837c3f5365d84ef9f56f77117ce11d50b8fdcfbd8e22fcd7",
+    "cert_sha256": "efb83683fb46f334c06b36f480921ea385b7a5f40b281bd0af81089c8bcd6038"
+  },
+  {
+    "name": "melody_shift7",
+    "mechanism": "Z_256 modular transposition shift (mode 0x02)",
+    "raw_file": "artifacts/melody_shift7.raw",
+    "cert_file": "artifacts/melody_shift7.axc",
+    "raw_bytes": 160,
+    "raw_bits": 1280,
+    "cert_bytes": 13,
+    "cert_bits": 104,
+    "saved_bits": 1176,
+    "compression_ratio": 0.0813,
+    "raw_sha256": "6a0df9330542a0d6ae049579dbcba17742c99a02a1072fcf19b944179d7030a9",
+    "cert_sha256": "c4c8c414c085472068d3953e8f571c611a7c9ce1227690ba18b149d83312e375"
+  },
+  {
+    "name": "noether_xor",
+    "mechanism": "Noether discrete XOR-parity conservation (mode 0x03)",
+    "raw_file": "artifacts/noether_xor.raw",
+    "cert_file": "artifacts/noether_xor.axc",
+    "raw_bytes": 384,
+    "raw_bits": 3072,
+    "cert_bytes": 340,
+    "cert_bits": 2720,
+    "saved_bits": 352,
+    "compression_ratio": 0.8854,
+    "raw_sha256": "e1ec046dcba8ddb2bfa027425bbd52da65764662fce53b16df1b14b602eea317",
+    "cert_sha256": "ab0259cb9713cffdcedaed7142b41d73e2b58c5485ff0457425022facd398085"
+  },
+  {
+    "name": "fib3_xor",
+    "mechanism": "Pure Binary Lambda Calculus recurrence program (mode 0x04)",
+    "raw_file": "artifacts/fib3_xor.raw",
+    "cert_file": "artifacts/fib3_xor.axc",
+    "raw_bytes": 256,
+    "raw_bits": 2048,
+    "cert_bytes": 40,
+    "cert_bits": 320,
+    "saved_bits": 1728,
+    "compression_ratio": 0.1562,
+    "raw_sha256": "1360b411d4beeefb584f5fc90faff7aea22fdf6b119f28f1cef259686872f34a",
+    "cert_sha256": "5dcc6f3a08d44d2bdb347f26f7bc4a3c2ffb8f032df2582665ce9c4d041659f0"
+  },
+  {
+    "name": "lean4_corpus",
+    "mechanism": "Lossless Larsson-Moffat Re-Pair SLP grammar (mode 0x05)",
+    "raw_file": "artifacts/lean4_corpus.raw",
+    "cert_file": "artifacts/lean4_corpus.axc",
+    "raw_bytes": 1593,
+    "raw_bits": 12744,
+    "cert_bytes": 190,
+    "cert_bits": 1520,
+    "saved_bits": 11224,
+    "compression_ratio": 0.1193,
+    "raw_sha256": "8ce2eb59ec9d80b023cd4be47be519d079d9d35bf505d92af38a396f7a455db5",
+    "cert_sha256": "28983db079d93a2ee14daeb90ab8ed5a1c9c9dfa4ca654c842e080b499ba1f1b"
+  }
+]

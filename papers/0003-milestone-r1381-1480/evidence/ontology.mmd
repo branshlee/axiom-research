@@ -1,0 +1,64 @@
+flowchart TD
+  C0["C0: Universal Top Concept (239 ops)"]
+  C1["C1: Concept[RowProg] (224 ops)"]
+  C2["C2: Concept[UsesLibrary] (207 ops)"]
+  C3["C3: Concept[RowProg ∧ UsesLibrary] (195 ops)"]
+  C4["C4: Concept[arity:0] (175 ops)"]
+  C5["C5: Concept[UsesLibrary ∧ arity:0] (166 ops)"]
+  C6["C6: Concept[RowProg ∧ arity:0] (162 ops)"]
+  C7["C7: Concept[RowProg ∧ UsesLibrary ∧ arity:0] (155 ops)"]
+  C8["C8: Concept[arity:1] (40 ops)"]
+  C9["C9: Concept[RowProg ∧ arity:1] (38 ops)"]
+  C10["C10: Concept[ClosedTerm] (32 ops)"]
+  C11["C11: Closed Row Predictors (29 ops)"]
+  C12["C12: Concept[UsesLibrary ∧ arity:1] (29 ops)"]
+  C13["C13: Concept[Domain:Table] (25 ops)"]
+  C14["C14: Concept[Domain:Table ∧ arity:0] (24 ops)"]
+  C15["C15: Concept[Domain:Table ∧ UsesLibrary] (23 ops)"]
+  C16["C16: Concept[Domain:Table ∧ RowProg ∧ arity:0] (22 ops)"]
+  C17["C17: Concept[Domain:Table ∧ UsesLibrary ∧ arity:0] (22 ops)"]
+  C18["C18: Concept[Domain:Table ∧ RowProg ∧ UsesLibrary] (21 ops)"]
+  C19["C19: De Morgan Dual Operators (21 ops)"]
+  C20["C20: De Morgan Dual Operators (20 ops)"]
+  C21["C21: Unary Row Combinators (17 ops)"]
+  C22["C22: Concept[RowProg ∧ arity:2] (17 ops)"]
+  C23["C23: Concept[Domain:Geom ∧ RowProg ∧ arity:0] (15 ops)"]
+  C0 --> C1
+  C0 --> C2
+  C1 --> C3
+  C2 --> C3
+  C0 --> C4
+  C2 --> C5
+  C4 --> C5
+  C1 --> C6
+  C4 --> C6
+  C3 --> C7
+  C5 --> C7
+  C6 --> C7
+  C0 --> C8
+  C1 --> C9
+  C8 --> C9
+  C0 --> C10
+  C1 --> C11
+  C10 --> C11
+  C2 --> C12
+  C8 --> C12
+  C0 --> C13
+  C4 --> C14
+  C13 --> C14
+  C2 --> C15
+  C13 --> C15
+  C6 --> C16
+  C14 --> C16
+  C5 --> C17
+  C14 --> C17
+  C15 --> C17
+  C7 --> C18
+  C16 --> C18
+  C17 --> C18
+  C3 --> C19
+  C7 --> C20
+  C19 --> C20
+  C1 --> C21
+  C1 --> C22
+  C6 --> C23

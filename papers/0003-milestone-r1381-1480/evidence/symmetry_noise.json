@@ -1,0 +1,12 @@
+{
+  "label": "noise_a.raw",
+  "bytes": 256,
+  "scale": 1,
+  "blocks": 256,
+  "geometric_strides": [],
+  "raw_cts8_bits": 2049,
+  "best_reduced_bits": 2049,
+  "best_gain_bits": 0,
+  "findings": [
+  ]
+}

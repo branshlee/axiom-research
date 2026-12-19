@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,backgrounds}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-\do\:}
+\usepackage[colorlinks=true,linkcolor=axiomnavy,citecolor=axiomteal,urlcolor=axiomnavy]{hyperref}
+
+\emergencystretch=2.5em
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.80}
+
+% Pure-LaTeX max-width fitter: shrinks oversized tables/diagrams cleanly to \textwidth
+% while NEVER upscaling compact diagrams into giant fonts.
+\newsavebox{\axiomfitbox}
+\newcommand{\fitwidth}[1]{%
+  \sbox{\axiomfitbox}{#1}%
+  \ifdim\wd\axiomfitbox>\textwidth
+    \resizebox{\textwidth}{!}{\usebox{\axiomfitbox}}%
+  \else
+    \usebox{\axiomfitbox}%
+  \fi
+}
+% Upright monospace file paths breaking cleanly ONLY at /, _, ., -, : (never mid-word!)
+\newcommand{\code}[1]{{\upshape\nolinkurl{#1}}}
+
+\definecolor{axiomnavy}{HTML}{1E3A5F}
+\definecolor{axiomteal}{HTML}{0F766E}
+\definecolor{leangreen}{HTML}{15803D}
+\definecolor{leanred}{HTML}{B91C1C}
+\definecolor{leanblue}{HTML}{1D4ED8}
+\definecolor{leanamber}{HTML}{B45309}
+\definecolor{axiombg}{HTML}{F8FAFC}
+
+% Lean 4 Blueprint Semantic Macros (1-to-1 machine-verified by verifier/verify_closure.py)
+\newcommand{\lean}[1]{\par\smallskip\noindent{\footnotesize\ttfamily\textcolor{axiomnavy}{Lean 4 declaration: #1}}}
+\newcommand{\leanok}{\hfill{\footnotesize\bfseries\textcolor{leangreen}{[Lean 4 Verified]}}}
+\newcommand{\leanrefuted}{\hfill{\footnotesize\bfseries\textcolor{leanred}{[Lean 4 Refuted]}}}
+\newcommand{\leanopen}{\hfill{\footnotesize\bfseries\textcolor{leanamber}{[Open Empirical Conjecture]}}}
+\newcommand{\uses}[1]{\hspace{0.35em}{\footnotesize\textcolor{gray}{(depends on: #1)}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{counterexample}[theorem]{Refuted Conjecture (Counterexample)}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily Axiom Research Monograph \#0003 --- Milestone \texttt{r1381-1480}}
+\fancyhead[R]{\footnotesize\sffamily Zero-LLM Four-Layer Verifiable Closure}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.0cm}\textbf{Axiom Monograph \#0003: Evolutionary Milestone \texttt{r1381-1480}}\\[0.35em]\large Zero-LLM Pure-Integer MDL Algorithmic Discovery with Formal Lean 4 Blueprint \& Four-Layer Verifiable Closure}
+\author{Axiom Autonomous Discovery Engine\\\footnotesize Pure-Rust Zero-LLM / Zero-Neural Algorithmic Scientist (commit \texttt{155dced})\\\footnotesize Public Verification Archive: \url{https://github.com/branshlee/axiom-research}}
+\date{2026-12-19}
+
+\begin{document}
+\maketitle
+
+\noindent\fcolorbox{axiomnavy!40}{axiombg}{\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\footnotesize\sffamily
+\textbf{Machine-Synthesized Provenance Receipt.} This monograph was generated deterministically by Axiom's native Rust publication engine (\texttt{axiom publish}, zero LLM prose) directly from the content-addressed knowledge store at milestone \texttt{r1381-1480}.\\
+\textbf{Knowledge State:} 239 evolved BLC primitives, 393,940 lossless theories, 1,094 certified algebraic laws, 24 FCA concepts (39 Hasse edges), 27 kernel-verified Lean 4.30.0 declarations (\texttt{0 sorry}, \texttt{0 axiom}, \texttt{0 native\_decide}).\\
+\textbf{Hash-Chain Parent:} Paper \#0002 (\texttt{manifest\_sha256 = ed4fc19b1e63878c...}).\\
+\textbf{Autonomous Output Evolution:} mode=\texttt{empirical-breakthrough-and-falsification}, OutputPolicy Gen~0, 28,724B real-paper CTS-8 LM, round-trip fidelity=1000/1000, planned sequence \texttt{empirical -> blueprint -> ignorance -> measurements -> galois -> benchmarks -> reproducibility}.
+\end{minipage}}
+\vspace{0.8em}
+
+\begin{abstract}
+Direct empirical discovery at milestone r1381-1480: 483,021,407 net bits compressed (1.88x) across 27 unmodified scientific streams, driven by 239 evolved BLC abstractions (+15 vs prior) over 393,940 lossless theories. Operating strictly without neural network weights or large language models, Axiom unifies Binary Lambda Calculus (BLC)~\cite{tromp2006binary}, pure-integer MDL~\cite{solomonoff1964formal,kolmogorov1965three,rissanen1978modeling}, CTS-8~\cite{willems1995context,veness2012context}, Re-Pair grammars~\cite{larsson2000offline}, E-graph saturation~\cite{willsey2021egg,cao2023babble}, FCA~\cite{ganter1999formal}, Algorithmic Causal Inference~\cite{janzing2010causal}, MC-AIXI-CTS~\cite{hutter2005universal,veness2011monte}, and Resource-Bounded G\"odel Machines~\cite{schmidhuber2007godel} on both digestion and expression sides. Crucially, empirical stress testing alone failed to expose a flaw in $\forall$x,y,z. L55(L55(x, y), z) = L55(x, L55(y, z)); formal evaluation under lean4-refute/4.30.0 falsified it constructively with witness x=[false], y=[], z=[false, true]. Without prior domain annotations, Axiom compressed Natural Photos (CIFAR-10 RGB) by 1.78x (103,695,173 net bits across 8,043 worlds) using decompiled law L21 with discovered structure geometric stride [3, 31, 5]. Cross-disciplinary unification: primitive L1 ($\lambda$.$\lambda$.v2) independently compresses 27/27 orthogonal domains (3,413 theories, 22,088,331 bits saved), spanning Abstract Reasoning (ARC-AGI), Algorithms (Python/Rust/C), Bilingual Lexicon (CC-CEDICT). Rather than emitting a static fixed template, Axiom's Output-Side G\"odel Machine (\texttt{OutputPolicy} Gen~0, mode \texttt{empirical-breakthrough-and-falsification}) dynamically ordered this monograph by RSA epistemic salience and self-diagnosed its open ignorance frontier (\code{evidence/expression_evolution.json}). Every theorem, counterexample, bit-exact \texttt{.axc} certificate, Galois edge, and digest is independently auditable via \code{./verify.sh} and \texttt{lake build}.
+\end{abstract}
+
+\section{Symmetrical MDL Conservation Law (Compact Recap)}
+\label{sec:foundations}
+
+Because the RSA listener model records that four-layer closure was established in the parent monograph, we state only Axiom's governing pure-integer MDL conservation law (admitting hypothesis $H$ over stream $D \in \{0,1\}^*$ iff it strictly compresses both raw bits and zero-information residual null coding):
+\begin{equation}
+\label{eq:mdl}
+L(H, D) \;=\; L_{\mathrm{BLC}}(H \mid \mathcal{L}, \pi) \;+\; L_{\mathrm{res}}\!\bigl(D \mid \mathrm{eval}_{\mathcal{L}}(H)\bigr) \;<\; \min\!\bigl(|D|,\; L_{\mathrm{null}}(D)\bigr),
+\end{equation}
+together with its symmetric output-side counterpart selecting discourse expressions $Y$ that maximize round-trip semantic recovery $I(K;\hat{K}(Y))$ minus corpus-trained CTS-8 fluency MDL $L_{\mathrm{human}}(Y \mid \mathcal{G}_{\mathrm{paper}})$ and RSA repetition cost (\code{evidence/expression_evolution.json}). The subsequent sections are dynamically ordered by epistemic salience rather than a static template.
+
+\section{Empirical Real-World Scientific Findings}
+\label{sec:empirical}
+
+Without prior domain annotations, Axiom compressed Natural Photos (CIFAR-10 RGB) by 1.78x (103,695,173 net bits across 8,043 worlds) using decompiled law L21 with discovered structure geometric stride [3, 31, 5]. Cross-disciplinary unification: primitive L1 ($\lambda$.$\lambda$.v2) independently compresses 27/27 orthogonal domains (3,413 theories, 22,088,331 bits saved), spanning Abstract Reasoning (ARC-AGI), Algorithms (Python/Rust/C), Bilingual Lexicon (CC-CEDICT). In aggregate across milestone \texttt{r1381-1480}, Axiom indexed \textbf{166,269} kept real-world theories spanning \textbf{27} distinct domains, saving \textbf{483,021,407} net bits (1.88$\times$ lossless compression; \code{evidence/empirical_findings.json}). Figure~\ref{fig:domains} and Tables~\ref{tab:domain-champions}--\ref{tab:live-axc} detail the complete domain champions, cross-domain universal primitive matrix, live CERN LHC double-muon causal AMC tests, and bit-exact \texttt{.axc} reconstruction certificates.
+
+\begin{figure}[htbp]
+\centering
+\fitwidth{%
+\begin{tikzpicture}[x=1.0cm, y=0.58cm]
+  \node[anchor=east, font=\scriptsize\sffamily] at (-0.2,-0.00) {Abstract Reasoning (ARC-AGI)};
+  \fill[leanblue!78] (0,-0.30) rectangle (7.40,0.30);
+  \node[anchor=west, font=\scriptsize\ttfamily] at (7.55,-0.00) {4.67$\times$ (6581 w)};
+  \node[anchor=east, font=\scriptsize\sffamily] at (-0.2,-1.00) {Spatiotemporal Video (3D Frames)};
+  \fill[leanblue!78] (0,-1.30) rectangle (6.64,-0.70);
+  \node[anchor=west, font=\scriptsize\ttfamily] at (6.79,-1.00) {4.19$\times$ (8169 w)};
+  \node[anchor=east, font=\scriptsize\sffamily] at (-0.2,-2.00) {Handwritten Digits (MNIST 8-bit)};
+  \fill[leanblue!78] (0,-2.30) rectangle (6.16,-1.70);
+  \node[anchor=west, font=\scriptsize\ttfamily] at (6.31,-2.00) {3.89$\times$ (7939 w)};
+  \node[anchor=east, font=\scriptsize\sffamily] at (-0.2,-3.00) {Human Speech (16-bit PCM WAV)};
+  \fill[leanblue!78] (0,-3.30) rectangle (4.31,-2.70);
+  \node[anchor=west, font=\scriptsize\ttfamily] at (4.46,-3.00) {2.72$\times$ (6934 w)};
+  \node[anchor=east, font=\scriptsize\sffamily] at (-0.2,-4.00) {Polyphonic Music (Bach MIDI)};
+  \fill[leanblue!78] (0,-4.30) rectangle (3.65,-3.70);
+  \node[anchor=west, font=\scriptsize\ttfamily] at (3.80,-4.00) {2.31$\times$ (6275 w)};
+  \node[anchor=east, font=\scriptsize\sffamily] at (-0.2,-5.00) {Lexical Ontology (WordNet)};
+  \fill[leanblue!78] (0,-5.30) rectangle (3.43,-4.70);
+  \node[anchor=west, font=\scriptsize\ttfamily] at (3.58,-5.00) {2.16$\times$ (7166 w)};
+  \node[anchor=east, font=\scriptsize\sffamily] at (-0.2,-6.00) {Integer Sequences (OEIS)};
+  \fill[axiomnavy!78] (0,-6.30) rectangle (3.29,-5.70);
+  \node[anchor=west, font=\scriptsize\ttfamily] at (3.44,-6.00) {2.08$\times$ (6646 w)};
+  \node[anchor=east, font=\scriptsize\sffamily] at (-0.2,-7.00) {Systems Software (Rust Source)};
+  \fill[axiomnavy!78] (0,-7.30) rectangle (3.17,-6.70);
+  \node[anchor=west, font=\scriptsize\ttfamily] at (3.32,-7.00) {2.00$\times$ (6511 w)};
+  \node[anchor=east, font=\scriptsize\sffamily] at (-0.2,-8.00) {Organic Chemistry (SMILES)};
+  \fill[axiomteal!78] (0,-8.30) rectangle (3.16,-7.70);
+  \node[anchor=west, font=\scriptsize\ttfamily] at (3.31,-8.00) {1.99$\times$ (5653 w)};
+  \node[anchor=east, font=\scriptsize\sffamily] at (-0.2,-9.00) {Algorithms (Python/Rust/C)};
+  \fill[axiomnavy!78] (0,-9.30) rectangle (3.00,-8.70);
+  \node[anchor=west, font=\scriptsize\ttfamily] at (3.15,-9.00) {1.89$\times$ (6278 w)};
+  \node[anchor=east, font=\scriptsize\sffamily] at (-0.2,-10.00) {Natural Photos (CIFAR-10 RGB)};
+  \fill[leanblue!78] (0,-10.30) rectangle (2.81,-9.70);
+  \node[anchor=west, font=\scriptsize\ttfamily] at (2.96,-10.00) {1.78$\times$ (8043 w)};
+  \node[anchor=east, font=\scriptsize\sffamily] at (-0.2,-11.00) {Proteomics (UniProt Swiss-Prot)};
+  \fill[leangreen!78] (0,-11.30) rectangle (2.72,-10.70);
+  \node[anchor=west, font=\scriptsize\ttfamily] at (2.87,-11.00) {1.72$\times$ (5862 w)};
+  \draw[dashed, gray!70] (1.58,0.55) -- (1.58,-11.60) node[below, font=\tiny\sffamily] {1.0$\times$ raw};
+\end{tikzpicture}
+}
+\caption{Verified real-world lossless compression factor ($\mathrm{Baseline} / \mathrm{MDL}$) across top ingested scientific disciplines at milestone \texttt{r1381-1480}. Standalone vector SVG: \code{figures/domain_compression.svg}.}
+\label{fig:domains}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Top real-world scientific domains at milestone \texttt{r1381-1480}: verified MDL savings, decompiled champion BLC/residual laws, and induced domain Re-Pair motifs (\code{evidence/empirical_findings.json}).}
+\label{tab:domain-champions}
+\fitwidth{%
+\begin{tabular}{@{}lrrr>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\toprule
+\textbf{Scientific Domain} & \textbf{Worlds} & \textbf{Ratio} & \textbf{Saved Bits} & \textbf{Decompiled Champion Law \& Top Motifs} \\
+\midrule
+CIFAR-10 RGB Photos & 8,043 & 1.78$\times$ & 103,695,173 & \texttt{L21 [stride=3,31,5]; motifs: 0xf2f2 (x52), 0xf1f1 (x45)} \\
+3D Video Frames & 8,169 & 4.19$\times$ & 41,477,516 & \texttt{L186 [stride=257]; motifs: 0x0000 (x857), 0x00000000 (x414)} \\
+MNIST 8-bit Digits & 7,939 & 3.89$\times$ & 30,625,625 & \texttt{L186 [stride=28]; motifs: 0x0000 (x675), 0x00000000 (x325)} \\
+Human Speech (PCM) & 6,934 & 2.72$\times$ & 21,677,367 & \texttt{L206 [stride=86,94,12]; motifs: 0x0200 (x57), 0x0100 (x53)} \\
+ARC-AGI Grids & 6,581 & 4.67$\times$ & 20,063,499 & \texttt{L186 [stride=31]; motifs: 0x0000 (x386), 0x00000000 (x171)} \\
+WordNet Ontology & 7,166 & 2.16$\times$ & 18,376,200 & \texttt{L186 [stride=19]; motifs: " 0000 " (x69), "00" (x193)} \\
+Bach Polyphonic MIDI & 6,275 & 2.31$\times$ & 16,429,666 & \texttt{L22; motifs: 0x0090 (x248), 0x5a0090 (x165); sym +441b} \\
+OEIS Sequences & 6,646 & 2.08$\times$ & 15,278,701 & \texttt{L186 [stride=42]; motifs: " Coordination sequen" (x18)} \\
+Organic Chem (SMILES) & 5,653 & 1.99$\times$ & 14,501,257 & \texttt{L21 [stride=30,123,240]; motifs: "\textbackslash{}nON=C1C" (x47), "C1" (x135)} \\
+Algorithms (Py/Rs/C) & 6,278 & 1.89$\times$ & 14,364,056 & \texttt{L186 [stride=180,30,93]; motifs: 0x2020 (x206), 0x20202020 (x103)} \\
+Rust Source Code & 6,511 & 2.00$\times$ & 14,331,892 & \texttt{L1 [stride=3,100,154]; motifs: 0x2020 (x366), 0x20202020 (x182)} \\
+Metamath ZFC & 6,438 & 1.65$\times$ & 12,810,913 & \texttt{L187 [stride=228,57]; motifs: 0x2020 (x96), "-=" (x78)} \\
+arXiv Preprints & 5,915 & 1.70$\times$ & 12,443,135 & \texttt{L1 [stride=228]; motifs: "e " (x56), "on" (x36)} \\
+Proteomics & 5,862 & 1.72$\times$ & 12,331,396 & \texttt{L1 [stride=6,61]; motifs: "PS" (x41), "PA" (x34)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Cross-domain universal BLC primitives reused across multiple orthogonal scientific disciplines at milestone \texttt{r1381-1480} (stratified across all observed domains).}
+\label{tab:universal-prims}
+\fitwidth{%
+\begin{tabular}{@{}crrr>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\toprule
+\textbf{Primitive} & \textbf{Domains} & \textbf{Theories} & \textbf{Saved Bits} & \textbf{Decompiled Definition \& Sample Spanned Domains} \\
+\midrule
+$L_{1}$ (a=0) & \textbf{27/27} & 3,413 & 22,088,331 & \texttt{$\lambda$.$\lambda$.v2} (ARC-AGI Grids, Algorithms (Py/Rs/C), CC-CEDICT Lexicon, +24 more) \\
+$L_{21}$ (a=0) & \textbf{21/27} & 482 & 3,988,941 & \texttt{$\lambda$.$\lambda$.((v1 L1) v1)} (ARC-AGI Grids, Algorithms (Py/Rs/C), Classical ZH Poetry, +18 more) \\
+$L_{186}$ (a=0) & \textbf{16/27} & 275 & 1,959,499 & \texttt{L61(L62)} (ARC-AGI Grids, Algorithms (Py/Rs/C), UD Syntax Trees, +13 more) \\
+$L_{15}$ (a=0) & \textbf{11/27} & 58 & 657,470 & \texttt{$\lambda$.$\lambda$.((((v1 v2) v1) L1) v1)} (ARC-AGI Grids, Algorithms (Py/Rs/C), Classical ZH Poetry, +8 more) \\
+$L_{44}$ (a=0) & \textbf{9/27} & 68 & 578,549 & \texttt{L40(L22)} (ARC-AGI Grids, Algorithms (Py/Rs/C), Lean 4 Mathlib4, +6 more) \\
+$L_{187}$ (a=0) & \textbf{8/27} & 42 & 269,353 & \texttt{$\lambda$.$\lambda$.((v1 L186) v1)} (ARC-AGI Grids, Algorithms (Py/Rs/C), Chinese Wikipedia, +5 more) \\
+$L_{213}$ (a=0) & \textbf{6/27} & 33 & 217,804 & \texttt{L40(L21)} (ARC-AGI Grids, Algorithms (Py/Rs/C), Chinese Wikipedia, +3 more) \\
+$L_{195}$ (a=0) & \textbf{4/27} & 15 & 101,779 & \texttt{L140(L187)} (ARC-AGI Grids, OEIS Sequences, Bach Polyphonic MIDI, +1 more) \\
+$L_{197}$ (a=0) & \textbf{4/27} & 12 & 86,323 & \texttt{L196(L1, $\lambda$.v1, L1)} (ARC-AGI Grids, Algorithms (Py/Rs/C), MNIST 8-bit Digits, +1 more) \\
+$L_{49}$ (a=0) & \textbf{4/27} & 6 & 53,088 & \texttt{L40($\lambda$.L15(L22))} (ARC-AGI Grids, Organic Chem (SMILES), 3D Video Frames, +1 more) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\caption{Live Janzing--Sch\"olkopf Algorithmic Causal Inference (AMC) over real CERN LHC CMS double-muon collision kinematics (\texttt{axw-cern-dimuon}); both directional arrows and honest \texttt{indeterminate} abstentions are reported verbatim.}
+\label{tab:real-causal}
+\fitwidth{%
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+\textbf{Variable $X$} & \textbf{Variable $Y$} & \textbf{$N$} & \textbf{$K(X)+K(Y|X)$} & \textbf{$K(Y)+K(X|Y)$} & \textbf{Margin} & \textbf{Verdict} \\
+\midrule
+Muon |p1| (GeV/c) & Muon E1 (GeV) & 360 & 2,024 & 2,024 & +0 b & \texttt{indeterminate} \\
+Muon pz1 (GeV/c) & Muon E1 (GeV) & 360 & 4,095 & 4,091 & -4 b & \texttt{indeterminate} \\
+Muon E1 (GeV) & Dimuon M\_mumu (GeV) & 360 & 4,300 & 4,300 & +0 b & \texttt{indeterminate} \\
+Muon Charge Q1 & Dimuon M\_mumu (GeV) & 360 & 2,743 & 2,743 & +0 b & \texttt{indeterminate} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Live real-world bit-exact lossless \texttt{.axc} reconstruction certificates exported directly from milestone \texttt{r1381-1480} streams and independently decoded bit-for-bit in public CI (\code{evidence/live_mdl_certificates.json}).}
+\label{tab:live-axc}
+\fitwidth{%
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+\textbf{Real-World Domain} & \textbf{Raw Bits} & \textbf{Cert Bits} & \textbf{Ratio} & \textbf{Rules} & \textbf{Certificate File} \\
+\midrule
+CIFAR-10 RGB Photos & 16,384 & 15,136 & \textbf{1.08$\times$} & 57 & \texttt{artifacts/live\_raw\_vision\_cifar\_rgb.axc} \\
+3D Video Frames & 16,384 & 2,888 & \textbf{5.67$\times$} & 64 & \texttt{artifacts/live\_raw\_video\_3d\_frames.axc} \\
+MNIST 8-bit Digits & 12,544 & 2,432 & \textbf{5.16$\times$} & 17 & \texttt{artifacts/live\_raw\_vision\_mnist\_pixels.axc} \\
+Human Speech (PCM) & 16,384 & 9,088 & \textbf{1.80$\times$} & 64 & \texttt{artifacts/live\_raw\_audio\_speech\_pcm.axc} \\
+ARC-AGI Grids & 16,384 & 3,456 & \textbf{4.74$\times$} & 64 & \texttt{artifacts/live\_raw\_vision\_arc\_grids.axc} \\
+WordNet Ontology & 16,384 & 8,720 & \textbf{1.88$\times$} & 64 & \texttt{artifacts/live\_raw\_lang\_en\_wordnet.axc} \\
+Bach Polyphonic MIDI & 16,384 & 3,128 & \textbf{5.24$\times$} & 64 & \texttt{artifacts/live\_raw\_audio\_bach\_midi.axc} \\
+OEIS Sequences & 16,000 & 6,776 & \textbf{2.36$\times$} & 64 & \texttt{artifacts/live\_raw\_math\_oeis\_raw.axc} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\FloatBarrier
+
+\section{Autonomous Conjecture--Refutation and Lean 4 Blueprint}
+\label{sec:blueprint}
+
+\textbf{Autonomous Highlight.} Crucially, empirical stress testing alone failed to expose a flaw in $\forall$x,y,z. L55(L55(x, y), z) = L55(x, L55(y, z)); formal evaluation under lean4-refute/4.30.0 falsified it constructively with witness x=[false], y=[], z=[false, true]. Following the formal-mathematics Blueprint standard~\cite{demoura2021lean4}, every formal statement below is bound 1-to-1 via \code{evidence/blueprint.json} to a standalone Lean~4.30.0 kernel declaration in \code{proofs/} and independently audited by \code{verifier/verify_closure.py}.
+
+\begin{proposition}[Foundational Scott \& Universal BLC Kernel Closure]
+\label{prop:foundation}
+Over unbounded \texttt{List Bool} and arbitrary de~Bruijn \texttt{BTerm} expressions, all 21 foundational algebraic and universal BLC reduction theorems (including bitwise involution, XOR/AND/OR commutativity and associativity, De~Morgan dualities, list-append monoid laws, $S\,K\,K = I$, and Scott list round-trip soundness) are formally kernel-verified in \code{proofs/ScottAlgebraicLaws.lean} and \code{proofs/UniversalBlcClosure.lean}.
+\lean{AxiomPaper0001.not\_involution, AxiomBLCKernel.blc\_skk\_eq\_i}\leanok
+\end{proposition}
+
+\begin{theorem}[Live Milestone Law \#1]
+\label{thm:live-01}
+The self-evolved BLC library satisfies the universal algebraic identity
+\[
+  \forall x. L_{1}(x, x) = x.
+\]
+Verified by \texttt{axiom-kernel/beta\_eta}.\uses{prop:foundation}
+\lean{AxiomLive.live\_proved\_01}\leanok
+\end{theorem}
+
+\begin{theorem}[Live Milestone Law \#2]
+\label{thm:live-02}
+The self-evolved BLC library satisfies the universal algebraic identity
+\[
+  \forall x,y,z. L_{1}(L_{1}(x, y), z) = L_{1}(x, L_{1}(y, z)).
+\]
+Verified by \texttt{axiom-kernel/beta\_eta}.\uses{prop:foundation}
+\lean{AxiomLive.live\_proved\_02}\leanok
+\end{theorem}
+
+\begin{theorem}[Live Milestone Law \#3]
+\label{thm:live-03}
+The self-evolved BLC library satisfies the universal algebraic identity
+\[
+  \forall x. L_{2}(x, x) = x.
+\]
+Verified by \texttt{axiom-kernel/beta\_eta}.\uses{prop:foundation}
+\lean{AxiomLive.live\_proved\_03}\leanok
+\end{theorem}
+
+\begin{theorem}[Live Milestone Law \#4]
+\label{thm:live-04}
+The self-evolved BLC library satisfies the universal algebraic identity
+\[
+  \forall x,y,z. L_{2}(L_{2}(x, y), z) = L_{2}(x, L_{2}(y, z)).
+\]
+Verified by \texttt{axiom-kernel/beta\_eta}.\uses{prop:foundation}
+\lean{AxiomLive.live\_proved\_04}\leanok
+\end{theorem}
+
+\begin{counterexample}[Live Falsification \#14]
+\label{cex:live-14}
+The candidate universal identity
+\[
+  \forall x,y,z. L_{55}(L_{55}(x, y), z) = L_{55}(x, L_{55}(y, z))
+\]
+is \textbf{false} under Scott bit-list evaluation (refuted by \texttt{lean4-refute/4.30.0}). Minimal formal counterexample: \texttt{x=[false], y=[], z=[false, true]}.\uses{prop:foundation}
+\lean{AxiomLive.live\_refuted\_14}\leanrefuted
+\end{counterexample}
+
+\begin{conjecture}[Open Empirical Frontier --- 9 Candidates]
+\label{conj:open-frontier}
+The following 9 candidate identities survived deterministic 16-probe Scott stress testing without counterexample and remain open targets for future inductive proof search:\leanopen
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{\#5:} $\forall x. L_{39}(x, x) = x$ (\texttt{empirical-16probe})
+  \item \textbf{\#6:} $\forall x,y,z. L_{39}(L_{39}(x, y), z) = L_{39}(x, L_{39}(y, z))$ (\texttt{empirical-16probe})
+  \item \textbf{\#7:} $\forall x. L_{41}(x, x) = x$ (\texttt{empirical-16probe})
+  \item \textbf{\#8:} $\forall x,y,z. L_{41}(L_{41}(x, y), z) = L_{41}(x, L_{41}(y, z))$ (\texttt{empirical-16probe})
+  \item \textbf{\#9:} $\forall x. L_{42}(x, x) = x$ (\texttt{empirical-16probe})
+  \item \textbf{\#10:} $\forall x,y,z. L_{42}(L_{42}(x, y), z) = L_{42}(x, L_{42}(y, z))$ (\texttt{empirical-16probe})
+  \item \textbf{\#11:} $\forall x. L_{43}(x, x) = x$ (\texttt{empirical-16probe})
+  \item \textbf{\#12:} $\forall x,y,z. L_{43}(L_{43}(x, y), z) = L_{43}(x, L_{43}(y, z))$ (\texttt{empirical-16probe})
+  \item \textbf{\#13:} $\forall x,y,z. L_{46}(L_{46}(x, y), z) = L_{46}(x, L_{46}(y, z))$ (\texttt{empirical-16probe})
+\end{itemize}
+\end{conjecture}
+
+\begin{figure}[htbp]
+\centering
+\fitwidth{%
+\begin{tikzpicture}[
+  >=Stealth,
+  bpbase/.style={rectangle, rounded corners=4pt, thick, align=center, font=\scriptsize\sffamily, inner sep=4.5pt, text width=3.15cm, minimum height=1.35cm},
+  bpmod/.style={rectangle, rounded corners=4pt, thick, align=center, font=\scriptsize\sffamily, inner sep=5pt, text width=4.05cm, minimum height=1.20cm, draw=leangreen, fill=leangreen!12},
+  bpproved/.style={bpbase, draw=leangreen, fill=leangreen!12},
+  bprefuted/.style={bpbase, draw=leanred, fill=leanred!12},
+  bpopen/.style={bpbase, draw=leanblue, fill=leanblue!10, dashed},
+  bpbus/.style={draw=black!48, line width=0.65pt},
+  bpedge/.style={->, draw=black!48, line width=0.65pt}
+]
+  \node[bpmod] (mod_ScottAlgebraicLaws) at (-2.48,-0.00) {\textbf{mod:ScottAlgebraicLaws}\\[2pt]14 kernel theorems\\[2pt]{\tiny [Lean 4 Verified]}};
+  \node[bpmod] (mod_UniversalBlcClosure) at (2.48,-0.00) {\textbf{mod:UniversalBlcClosure}\\[2pt]7 kernel theorems\\[2pt]{\tiny [Lean 4 Verified]}};
+  \node[bpproved] (thm_live_01) at (-7.50,-2.60) {\textbf{thm:live-01}\\[2pt]$\forall x. L_{1}(x, x) = x$\\[2pt]{\tiny [Lean 4 Verified]}};
+  \node[bpproved] (thm_live_02) at (-3.75,-2.60) {\textbf{thm:live-02}\\[2pt]$\forall x,y,z.\; L_{1}(L_{1}(x, y), z)$\\$= L_{1}(x, L_{1}(y, z))$\\[2pt]{\tiny [Lean 4 Verified]}};
+  \node[bpproved] (thm_live_03) at (0.00,-2.60) {\textbf{thm:live-03}\\[2pt]$\forall x. L_{2}(x, x) = x$\\[2pt]{\tiny [Lean 4 Verified]}};
+  \node[bpproved] (thm_live_04) at (3.75,-2.60) {\textbf{thm:live-04}\\[2pt]$\forall x,y,z.\; L_{2}(L_{2}(x, y), z)$\\$= L_{2}(x, L_{2}(y, z))$\\[2pt]{\tiny [Lean 4 Verified]}};
+  \node[bprefuted] (cex_live_14) at (7.50,-2.60) {\textbf{cex:live-14}\\[2pt]$\forall x,y,z.\; L_{55}(L_{55}(x, y), z)$\\$= L_{55}(x, L_{55}(y, z))$\\[2pt]{\tiny [Lean 4 Refuted]}};
+  \node[bpopen] (conj_live_05) at (-9.38,-5.20) {\textbf{conj:live-05}\\[2pt]$\forall x. L_{39}(x, x) = x$\\[2pt]{\tiny [Open Conjecture]}};
+  \node[bpopen] (conj_live_06) at (-5.62,-5.20) {\textbf{conj:live-06}\\[2pt]$\forall x,y,z.\; L_{39}(L_{39}(x, y), z)$\\$= L_{39}(x, L_{39}(y, z))$\\[2pt]{\tiny [Open Conjecture]}};
+  \node[bpopen] (conj_live_07) at (-1.88,-5.20) {\textbf{conj:live-07}\\[2pt]$\forall x. L_{41}(x, x) = x$\\[2pt]{\tiny [Open Conjecture]}};
+  \node[bpopen] (conj_live_08) at (1.88,-5.20) {\textbf{conj:live-08}\\[2pt]$\forall x,y,z.\; L_{41}(L_{41}(x, y), z)$\\$= L_{41}(x, L_{41}(y, z))$\\[2pt]{\tiny [Open Conjecture]}};
+  \node[bpopen] (conj_live_09) at (5.62,-5.20) {\textbf{conj:live-09}\\[2pt]$\forall x. L_{42}(x, x) = x$\\[2pt]{\tiny [Open Conjecture]}};
+  \node[bpopen] (conj_live_10) at (9.38,-5.20) {\textbf{conj:live-10}\\[2pt]$\forall x,y,z.\; L_{42}(L_{42}(x, y), z)$\\$= L_{42}(x, L_{42}(y, z))$\\[2pt]{\tiny [Open Conjecture]}};
+  \begin{pgfonlayer}{background}
+    \draw[bpbus] (mod_ScottAlgebraicLaws.south) -- (-2.48,-1.30);
+    \draw[bpbus] (mod_UniversalBlcClosure.south) -- (2.48,-1.30);
+    \draw[bpedge] (-7.50,-1.30) -- (thm_live_01.north);
+    \draw[bpedge] (-3.75,-1.30) -- (thm_live_02.north);
+    \draw[bpedge] (0.00,-1.30) -- (thm_live_03.north);
+    \draw[bpedge] (3.75,-1.30) -- (thm_live_04.north);
+    \draw[bpedge] (7.50,-1.30) -- (cex_live_14.north);
+    \draw[bpbus] (-7.50,-1.30) -- (7.50,-1.30);
+    \draw[bpedge] (-9.38,-3.90) -- (conj_live_05.north);
+    \draw[bpedge] (-5.62,-3.90) -- (conj_live_06.north);
+    \draw[bpedge] (-1.88,-3.90) -- (conj_live_07.north);
+    \draw[bpedge] (1.88,-3.90) -- (conj_live_08.north);
+    \draw[bpedge] (5.62,-3.90) -- (conj_live_09.north);
+    \draw[bpedge] (9.38,-3.90) -- (conj_live_10.north);
+    \draw[bpbus, rounded corners=6pt] (7.50,-1.30) -- (11.73,-1.30) -- (11.73,-3.90) -- (-9.38,-3.90);
+  \end{pgfonlayer}
+\end{tikzpicture}
+}
+\caption{Lean~4.30.0 Formal Blueprint dependency graph at milestone \texttt{r1381-1480} (green: kernel-verified \texttt{0 sorry}; red: Lean~4 refuted with minimal witness; blue dashed: open empirical conjecture). Standalone vector version: \code{figures/blueprint_graph.svg}.}
+\label{fig:blueprint}
+\end{figure}
+\FloatBarrier
+
+\section{Self-Diagnosed Epistemic Frontier, Output Evolution, and Research Agenda}
+\label{sec:ignorance}
+
+Unexplained residual entropy concentrates in Dependency Syntax (UD CoNLL-U) (0.67), Encyclopedia (Chinese Wiki) (0.67), Particle Physics (CERN LHC Dimuon) (0.66); alongside 9 open conjectures and unnamed cross-domain hubs (L1, L21, L186), these define Axiom's autonomous next-cycle agenda.
+
+\paragraph{Autonomous Next-Cycle Research Agenda.}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Target highest-residual domain Dependency Syntax (UD CoNLL-U) (ratio 0.6733; moderate residual structure remaining) with deeper cross-column or higher-order BLC abstractions.
+  \item Escalate 9 open empirical conjectures (e.g., $\forall$x. L39(x, x) = x) from 16-probe stress testing to structural Lean 4 induction or deeper counterexample search.
+  \item Resolve indeterminate physical causal pairs (Muon |p1| (GeV/c) vs Muon E1 (GeV) (margin=0b, n=360)) by jointly conditioning on multi-particle latent columns (e.g., second-muon 4-momentum).
+  \item Audit and conceptually name unnamed cross-domain bridge hubs (L1 (27/27 domains, $\lambda$.$\lambda$.v2)) spanning 239 total library primitives via Galois attribute decomposition.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Output-side algorithmic evolution ledger at milestone \texttt{r1381-1480}: evolved \texttt{OutputPolicy} Gen~0, corpus-trained CTS-8 scientific language model (28,724 bytes), and verified round-trip semantic fidelity of selected \texttt{schema::EXPRESSION} rules (\code{evidence/expression_evolution.json}).}
+\label{tab:output-evolution}
+\fitwidth{%
+\begin{tabular}{@{}llrrr>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+\textbf{Act Kind} & \textbf{Source} & \textbf{Fidelity} & \textbf{Corpus MDL} & \textbf{Utility} & \textbf{Evolved Expression Pattern (Truncated)} \\
+\midrule
+\texttt{opening\_thesis} & \texttt{seed:empirical-concise} & 1000/1000 & 5.851 b/B & 1244 & \texttt{Direct empirical discovery at milestone \{milestone\}: \{saved\_bits\} n...} \\
+\texttt{falsification} & \texttt{seed:falsification-analytical} & 1000/1000 & 6.167 b/B & 1179 & \texttt{Crucially, empirical stress testing alone failed to expose a flaw i...} \\
+\texttt{empirical\_lead} & \texttt{seed:empirical-concrete} & 1000/1000 & 5.950 b/B & 1252 & \texttt{Without prior domain annotations, Axiom compressed \{domain\} by \{rat...} \\
+\texttt{cross\_domain\_bridge} & \texttt{seed:bridge-balanced} & 1000/1000 & 6.244 b/B & 1186 & \texttt{Cross-disciplinary unification: primitive \{primitive\} (\{definition\}...} \\
+\texttt{ignorance\_frontier} & \texttt{seed:ignorance-concise} & 1000/1000 & 5.893 b/B & 1277 & \texttt{Unexplained residual entropy concentrates in \{weak\_domains\}; alongs...} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\FloatBarrier
+
+\section{Verified Evolutionary Measurements (\texttt{r1381-1480})}
+\label{sec:measurements}
+
+Table~\ref{tab:evolution} summarizes the exact verified knowledge-store measurements extracted directly by \texttt{axiom publish} without manual transcription.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Verified evolutionary measurements and lossless compression ledger at milestone \texttt{r1381-1480}.}
+\label{tab:evolution}
+\fitwidth{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Metric} & \textbf{Prev (\texttt{r1281-1380})} & \textbf{Current (\texttt{r1381-1480})} & \textbf{Verified Delta / Note} \\
+\midrule
+Evolved BLC Primitives ($|\mathcal{L}|$) & 224 & \textbf{239} & \textbf{+15} \\
+Total Indexed Lossless Theories & 334,571 & \textbf{393,940} & \textbf{+59,369} \\
+Active Certified Algebraic Laws & 1,071 & \textbf{1,094} & \textbf{+23} \\
+FCA Galois Concepts / Hasse Edges & 24 / 40 & \textbf{24 / 39} & +0 / -1 \\
+Live Conjectures (Proved / Refuted / Open) & --- & \textbf{4 / 1 / 9} & 27 Lean 4 decls \\
+File-World Lossless Compression & --- & \textbf{0.5397} & 205.3M / 380.4M bits \\
+Multi-Hop Lifted Meta-Worlds & --- & \textbf{30,763 @ 0.4567} & 84.8M / 185.6M bits \\
+Geometric / Symmetry-Quotient Worlds & --- & \textbf{10,262 @ 0.3877} & 34.9M / 90.1M bits \\
+Shared Cross-World Grammar Lexicon & --- & \textbf{2 phrases} & 1,812 saved bits (32 worlds) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Live Resource-Bounded G\"odel Machine Policy (\texttt{schema::POLICY}).} At milestone \texttt{r1381-1480}, Axiom's store holds an accepted holdout-verified meta-search policy (\code{b3:8e2b59b97143}) trained on \textbf{1,816,283} search events across 8 holdout worlds. Its global phase budget shares \texttt{[10/10/35/45\%]} with 5 fingerprint-bucket overrides and meta-parameters \texttt{[20,6,16]} strictly improved holdout search efficiency from \textbf{931 bits/Mstep} to \textbf{943 bits/Mstep} (saved bits: 1512 $\to$ 1512).
+
+\section{Self-Organized Formal Concept Analysis (FCA) Galois Lattice}
+\label{sec:galois}
+
+To expose human-interpretable conceptual structure without external labels, Axiom constructs the formal context $(G, M, I)$ where $G = \{L_1, \dots, L_{239}\}$ is the evolved primitive library and $M$ ($|M| = 21$) is the set of kernel-certified type, algebraic-law, and cross-domain attributes~\cite{ganter1999formal}. Every formal concept $(A, B)$ satisfies the exact Galois fixed-point equations $A' = B$ and $B' = A$. Figure~\ref{fig:galois} renders the transitively reduced Hasse cover diagram (24 concepts, 39 cover edges); Table~\ref{tab:emergent} highlights the most structurally informative emergent concept clusters.
+
+\begin{figure}[htbp]
+\centering
+\fitwidth{%
+\begin{tikzpicture}[
+  >=Stealth,
+  concept/.style={rectangle, rounded corners=3.5pt, draw=axiomnavy!80, fill=axiomnavy!6, thick, align=center, font=\scriptsize\sffamily, inner sep=3.5pt, text width=2.85cm, minimum height=1.05cm},
+  topnode/.style={concept, draw=axiomnavy, fill=axiomnavy!16, font=\scriptsize\sffamily\bfseries},
+  emerge/.style={concept, draw=axiomteal!90, fill=axiomteal!12},
+  edge/.style={->, draw=black!42, line width=0.55pt}
+]
+  \node[topnode] (C0) at (0.00,-0.00) {\textbf{C0} (239 ops)\\[1.5pt]{\tiny Universal Top Concept}};
+  \node[concept] (C1) at (-8.88,-2.05) {\textbf{C1} (224 ops)\\[1.5pt]{\tiny RowProg}};
+  \node[concept] (C2) at (-5.33,-2.05) {\textbf{C2} (207 ops)\\[1.5pt]{\tiny UsesLibrary}};
+  \node[concept] (C4) at (-1.78,-2.05) {\textbf{C4} (175 ops)\\[1.5pt]{\tiny arity:0}};
+  \node[concept] (C8) at (1.77,-2.05) {\textbf{C8} (40 ops)\\[1.5pt]{\tiny arity:1}};
+  \node[concept] (C10) at (5.32,-2.05) {\textbf{C10} (32 ops)\\[1.5pt]{\tiny ClosedTerm}};
+  \node[concept] (C13) at (8.88,-2.05) {\textbf{C13} (25 ops)\\[1.5pt]{\tiny Domain:Table}};
+  \node[concept] (C3) at (-12.42,-4.10) {\textbf{C3} (195 ops)\\[1.5pt]{\tiny RowProg $\land$ UsesLibrary}};
+  \node[concept] (C5) at (-8.88,-4.10) {\textbf{C5} (166 ops)\\[1.5pt]{\tiny UsesLibrary $\land$ arity:0}};
+  \node[concept] (C6) at (-5.32,-4.10) {\textbf{C6} (162 ops)\\[1.5pt]{\tiny RowProg $\land$ arity:0}};
+  \node[concept] (C9) at (-1.78,-4.10) {\textbf{C9} (38 ops)\\[1.5pt]{\tiny RowProg $\land$ arity:1}};
+  \node[concept] (C11) at (1.78,-4.10) {\textbf{C11} (29 ops)\\[1.5pt]{\tiny Closed Row Predictors}};
+  \node[concept] (C12) at (5.33,-4.10) {\textbf{C12} (29 ops)\\[1.5pt]{\tiny UsesLibrary $\land$ arity:1}};
+  \node[concept] (C14) at (8.87,-4.10) {\textbf{C14} (24 ops)\\[1.5pt]{\tiny Domain:Table $\land$ arity:0}};
+  \node[concept] (C15) at (12.42,-4.10) {\textbf{C15} (23 ops)\\[1.5pt]{\tiny Domain:Table $\land$ UsesLibrary}};
+  \node[concept] (C7) at (-3.55,-6.15) {\textbf{C7} (155 ops)\\[1.5pt]{\tiny RowProg $\land$ UsesLibrary $\land$ arity:0}};
+  \node[concept] (C16) at (0.00,-6.15) {\textbf{C16} (22 ops)\\[1.5pt]{\tiny Domain:Table $\land$ RowProg $\land$ arity:0}};
+  \node[concept] (C17) at (3.55,-6.15) {\textbf{C17} (22 ops)\\[1.5pt]{\tiny Domain:Table $\land$ UsesLibrary $\land$ arity:0}};
+  \begin{pgfonlayer}{background}
+    \draw[edge] (C0.south) to[out=-90, in=90] (C1.north);
+    \draw[edge] (C0.south) to[out=-90, in=90] (C2.north);
+    \draw[edge] (C1.south) to[out=-90, in=90] (C3.north);
+    \draw[edge] (C2.south) to[out=-90, in=90] (C3.north);
+    \draw[edge] (C0.south) to[out=-90, in=90] (C4.north);
+    \draw[edge] (C2.south) to[out=-90, in=90] (C5.north);
+    \draw[edge] (C4.south) to[out=-90, in=90] (C5.north);
+    \draw[edge] (C1.south) to[out=-90, in=90] (C6.north);
+    \draw[edge] (C4.south) to[out=-90, in=90] (C6.north);
+    \draw[edge] (C3.south) to[out=-90, in=90] (C7.north);
+    \draw[edge] (C5.south) to[out=-90, in=90] (C7.north);
+    \draw[edge] (C6.south) to[out=-90, in=90] (C7.north);
+    \draw[edge] (C0.south) to[out=-90, in=90] (C8.north);
+    \draw[edge] (C1.south) to[out=-90, in=90] (C9.north);
+    \draw[edge] (C8.south) to[out=-90, in=90] (C9.north);
+    \draw[edge] (C0.south) to[out=-90, in=90] (C10.north);
+    \draw[edge] (C1.south) to[out=-90, in=90] (C11.north);
+    \draw[edge] (C10.south) to[out=-90, in=90] (C11.north);
+    \draw[edge] (C2.south) to[out=-90, in=90] (C12.north);
+    \draw[edge] (C8.south) to[out=-90, in=90] (C12.north);
+    \draw[edge] (C0.south) to[out=-90, in=90] (C13.north);
+    \draw[edge] (C4.south) to[out=-90, in=90] (C14.north);
+    \draw[edge] (C13.south) to[out=-90, in=90] (C14.north);
+    \draw[edge] (C2.south) to[out=-90, in=90] (C15.north);
+    \draw[edge] (C13.south) to[out=-90, in=90] (C15.north);
+    \draw[edge] (C6.south) to[out=-90, in=90] (C16.north);
+    \draw[edge] (C14.south) to[out=-90, in=90] (C16.north);
+    \draw[edge] (C5.south) to[out=-90, in=90] (C17.north);
+    \draw[edge] (C14.south) to[out=-90, in=90] (C17.north);
+    \draw[edge] (C15.south) to[out=-90, in=90] (C17.north);
+  \end{pgfonlayer}
+\end{tikzpicture}
+}
+\caption{Transitively reduced FCA Galois Concept Lattice (top 18 of 24 closed formal concepts) extracted natively from Axiom's 239-primitive knowledge store at milestone \texttt{r1381-1480}. Teal nodes denote emergent cross-modal, lifted, binary-arity, or commutative operator families. Standalone vector SVG: \code{figures/galois_lattice.svg}.}
+\label{fig:galois}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Selected emergent formal concepts in the \texttt{r1381-1480} Galois lattice (\code{evidence/ontology.json}).}
+\label{tab:emergent}
+\fitwidth{%
+\begin{tabular}{@{}clrrl@{}}
+\toprule
+\textbf{ID} & \textbf{Formal Concept} & \textbf{$|\mathrm{Extent}|$} & \textbf{$|\mathrm{Intent}|$} & \textbf{Sample Primitives} \\
+\midrule
+\texttt{C0} & Universal Top Concept & 239 & 0 & $L_{1}$, $L_{2}$, $L_{3}$, $L_{4}$, $L_{5}$, $L_{6}$, \dots \\
+\texttt{C10} & ClosedTerm & 32 & 1 & $L_{1}$, $L_{2}$, $L_{3}$, $L_{4}$, $L_{17}$, $L_{48}$, \dots \\
+\texttt{C11} & Closed Row Predictors & 29 & 2 & $L_{1}$, $L_{2}$, $L_{48}$, $L_{50}$, $L_{66}$, $L_{68}$, \dots \\
+\texttt{C13} & Domain:Table & 25 & 1 & $L_{1}$, $L_{3}$, $L_{6}$, $L_{8}$, $L_{15}$, $L_{21}$, \dots \\
+\texttt{C14} & Domain:Table $\land$ arity:0 & 24 & 2 & $L_{1}$, $L_{3}$, $L_{8}$, $L_{15}$, $L_{21}$, $L_{22}$, \dots \\
+\texttt{C15} & Domain:Table $\land$ UsesLibrary & 23 & 2 & $L_{6}$, $L_{8}$, $L_{15}$, $L_{21}$, $L_{22}$, $L_{23}$, \dots \\
+\texttt{C16} & Domain:Table $\land$ RowProg $\land$ arity:0 & 22 & 3 & $L_{1}$, $L_{15}$, $L_{21}$, $L_{22}$, $L_{23}$, $L_{24}$, \dots \\
+\texttt{C17} & Domain:Table $\land$ UsesLibrary $\land$ arity:0 & 22 & 3 & $L_{8}$, $L_{15}$, $L_{21}$, $L_{22}$, $L_{23}$, $L_{24}$, \dots \\
+\texttt{C18} & Domain:Table $\land$ RowProg $\land$ UsesLibrary & 21 & 4 & $L_{15}$, $L_{21}$, $L_{22}$, $L_{23}$, $L_{24}$, $L_{25}$, \dots \\
+\texttt{C22} & RowProg $\land$ arity:2 & 17 & 2 & $L_{58}$, $L_{60}$, $L_{73}$, $L_{74}$, $L_{75}$, $L_{84}$, \dots \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\FloatBarrier
+
+\section{Baseline Benchmark Closure: Symmetry, Causal AMC, Active Science, and Prediction}
+\label{sec:benchmarks}
+
+Every published monograph carries a self-contained regression anchor of five independently decodable binary certificates (\code{artifacts/*.axc}) spanning Dihedral $D_4$ mirror quotients, cyclic $\mathbb{Z}_{256}$ transposition shifts, Noether XOR-parity conservation, pure Binary Lambda Calculus recurrence evaluation, and Larsson--Moffat Re-Pair Straight-Line Grammars (\code{evidence/mdl_certificates.json}), alongside full JSON evidence ledgers for:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Discrete Group Symmetry \& Honest Noise Abstention:} Strong MDL gains on structured visual, musical, and conservation benchmarks ($>500$ bits) with strictly $0$ false-positive findings on i.i.d.\ white noise (\code{evidence/symmetry_*.json}).
+  \item \textbf{Janzing--Sch\"olkopf Algorithmic Causal Inference~(\cite{janzing2010causal}):} Exact bidirectional conditional MDL arithmetic with antisymmetric swap margins ($+468$ bits on $X \to Y$, $-468$ bits on $Y \to X$) and honest \texttt{indeterminate} abstention on independent streams (\code{evidence/causal_*.json}).
+  \item \textbf{Closed-Loop Autonomous Active Scientist~(\cite{hutter2005universal,veness2011monte}):} Online MC-AIXI-CTS epistemic exploration collapsing predictive surprise and escaping the myopic reward trap on Lock-and-Key ($\ge 6.0$/step, exact optimum $7.00$/step; \code{evidence/scientist_*.json}).
+  \item \textbf{Zero-LLM Grammar-CTS Prediction:} Exact multi-byte completion of Lean~4 corpus suffix \texttt{"y simp"} (\texttt{0x792073696d70}) at $0.0000$-bit posterior entropy (\code{evidence/predict_lean4.json}).
+\end{itemize}
+
+\section{Cryptographic Provenance and Reproducibility}
+\label{sec:reproducibility}
+
+All claims in this monograph are reproducible without trusting Axiom's internal implementation or its private data store:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Full Four-Layer Audit:} Run \code{./verify.sh} from the repository root to execute Lean~4.30.0 kernel type-checking, standalone \texttt{lake build}, bit-exact \texttt{.axc} decoding, Galois lattice duality verification, 1-to-1 LaTeX--Lean Blueprint cross-checks, RO-Crate FAIR validation, and SHA-256 manifest verification.
+  \item \textbf{Typeset PDF \& arXiv Bundle:} Every release PDF is compiled directly from this signed \code{PAPER.tex} and \code{references.bib} in public GitHub Actions CI via \texttt{tectonic} (zero binary bloat in git history), accompanied by a submission-ready \code{arxiv-bundle.tar.gz} and W3C \code{ro-crate-metadata.json}.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

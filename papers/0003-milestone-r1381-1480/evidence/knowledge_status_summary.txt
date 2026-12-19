@@ -1,0 +1,30 @@
+worlds 688639
+theories 393940
+unanswered 5695
+nothing-to-explain 126324
+... (individual world-theory lines omitted) ...
+proposer template:nasa-gistemp-GLB.Ts+dSST.csv-62@8/5bd06fa68be6a4bd6b893386f53547bfc08caaa1688bb6c3c679ab6296567b53 parents 0
+proposer template:nasa-gistemp-GLB.Ts+dSST.csv-62@9/6679b9d4d45c75fa3d55e440fc355a4c744546b3b42e19befe258e94d34bb38b parents 0
+proposer template:nasa-gistemp-GLB.Ts+dSST.csv-62@9/6679b9d4d45c75fa3d55e440fc355a4c744546b3b42e19befe258e94d34bb38b/e8c362c95264b284299245b9d426e5b7120cc229430fc4c9c60cefabaf48b12a parents 0
+proposer template:nasa-gistemp-GLB.Ts+dSST.csv-92@12/ccfb07978d1e4a300d46311628b35120ca89065947e2ee6900d630a8c504a63e/5e095339ebb628e1ec5848649a57a61cc76fe89819ff1f3cc0b2f116d8b716f7 parents 0
+proposer template:jena-climate-jena_climate_2009_2016.csv-256712@7/cd8adac7692650826f0892fc957d5cfb4250f9de105b12b710ac22ba14bc8bac parents 0
+proposer template:nasa-gistemp-GLB.Ts+dSST.csv-92@14/a81c23c40255b7a51dffca82bc3e74a5737f392be6b8590eb84a31c929cd813b parents 0
+proposer template:uci-breast-cancer-wisconsin-wdbc.data-541@19/12a3288daa4eefba76d12d670015bcdb0c657fe3539e7b3dd13300536f433a7e parents 0
+proposer template:uci-heart-disease-processed.cleveland.data-121@2/39c1ed51df6f93a389469fb4080e544d82fbed635e07d020dcb43ed22c25eb27/78ea8276448165804ede167a80d34beb77a21536def5a531bdbf595a3036268e parents 0
+proposer template:uci-heart-disease-processed.cleveland.data-121@6/66da2649b3c3ea5cfb47947ade8fa531881dc4ccd4a743dd95b5e2b7acbcac6c parents 0
+proposer template:uci-heart-disease-processed.cleveland.data-151@3/09328ed30682b1afb09b19da1b100a80f94e55ca090a28183d6599a54a6bd030 parents 0
+proposer template:uci-heart-disease-processed.cleveland.data-1@3/8c6153bb4165c600e817da98affedc1ace0b77e49cbe2362194ef41e31d1623c parents 0
+proposer template:uci-heart-disease-processed.cleveland.data-1@7/fbbd46f885be1816fcd5998d6bc023096a76dadc568d3a947b7caf0e89f59c7a parents 0
+proposer template:cern-dimuon-Dimuon_DoubleMu.csv-482@9 parents 0
+proposer template:jena-climate-jena_climate_2009_2016.csv-325922@8 parents 0
+proposer template:owid-covid19-owid-covid-data.csv-429422@10 parents 0
+proposer template:jena-climate-jena_climate_2009_2016.csv-300242@5 parents 0
+proposer template:owid-co2-owid-co2-data.csv-23012@62 parents 0
+proposer template:star-catalog-hygdata_v41.csv-58022@5/c7c1b765dac5dfa925e20e754cd6beae6d7bafd87f96b49bc065cf2a65f6a9ac parents 0
+proposer template:owid-co2-owid-co2-data.csv-10802@19 parents 0
+compression all 15086482646/15817285515 0.9538 files 205306061/380391269 0.5397
+lifted-worlds 30763 compression 84788655/185636700 0.4567
+geom-worlds 10262 compression 34926474/90094306 0.3877
+compression-legacy all 15116096551/15817285515 0.9557 files 212669741/380391269 0.5591
+empty-output worlds with a theory 80207
+knowledge all 23716003/15817285515 0.0015 files 16370404/380391269 0.0430

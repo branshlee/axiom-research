@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" width="780" height="500" role="img" aria-label="Axiom Real-World Lossless Compression Across Scientific Domains">
+  <rect width="780" height="500" fill="#ffffff"/>
+  <text x="390.0" y="28" text-anchor="middle" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#0f172a">Empirical Real-World Lossless Compression Factor by Domain (r1381-1480)</text>
+  <text x="390.0" y="46" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">Verified Ratio (Baseline Bits / MDL Bits) across 166269 kept real-world theories (1.0x = incompressible raw baseline)</text>
+  <line x1="340.1" y1="58.0" x2="340.1" y2="474.0" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.1"/>
+  <text x="238.0" y="79.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#1e293b">Abstract Reasoning (ARC-AGI)</text>
+  <rect x="248.0" y="66.0" width="430.0" height="18" rx="3" fill="#7c3aed" opacity="0.88"/>
+  <text x="685.0" y="79.0" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f172a">4.67x (6581 w)</text>
+  <text x="238.0" y="107.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#1e293b">Spatiotemporal Video (3D Frames)</text>
+  <rect x="248.0" y="94.0" width="385.8" height="18" rx="3" fill="#7c3aed" opacity="0.88"/>
+  <text x="640.8" y="107.0" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f172a">4.19x (8169 w)</text>
+  <text x="238.0" y="135.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#1e293b">Handwritten Digits (MNIST 8-bit)</text>
+  <rect x="248.0" y="122.0" width="357.9" height="18" rx="3" fill="#7c3aed" opacity="0.88"/>
+  <text x="612.9" y="135.0" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f172a">3.89x (7939 w)</text>
+  <text x="238.0" y="163.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#1e293b">Human Speech (16-bit PCM WAV)</text>
+  <rect x="248.0" y="150.0" width="250.4" height="18" rx="3" fill="#7c3aed" opacity="0.88"/>
+  <text x="505.4" y="163.0" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f172a">2.72x (6934 w)</text>
+  <text x="238.0" y="191.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#1e293b">Polyphonic Music (Bach MIDI)</text>
+  <rect x="248.0" y="178.0" width="212.3" height="18" rx="3" fill="#7c3aed" opacity="0.88"/>
+  <text x="467.3" y="191.0" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f172a">2.31x (6275 w)</text>
+  <text x="238.0" y="219.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#1e293b">Lexical Ontology (WordNet)</text>
+  <rect x="248.0" y="206.0" width="199.1" height="18" rx="3" fill="#0369a1" opacity="0.88"/>
+  <text x="454.1" y="219.0" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f172a">2.16x (7166 w)</text>
+  <text x="238.0" y="247.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#1e293b">Integer Sequences (OEIS)</text>
+  <rect x="248.0" y="234.0" width="191.1" height="18" rx="3" fill="#1e3a8a" opacity="0.88"/>
+  <text x="446.1" y="247.0" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f172a">2.08x (6646 w)</text>
+  <text x="238.0" y="275.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#1e293b">Systems Software (Rust Source)</text>
+  <rect x="248.0" y="262.0" width="183.9" height="18" rx="3" fill="#1e3a8a" opacity="0.88"/>
+  <text x="438.9" y="275.0" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f172a">2.00x (6511 w)</text>
+  <text x="238.0" y="303.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#1e293b">Organic Chemistry (SMILES)</text>
+  <rect x="248.0" y="290.0" width="183.6" height="18" rx="3" fill="#0f766e" opacity="0.88"/>
+  <text x="438.6" y="303.0" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f172a">1.99x (5653 w)</text>
+  <text x="238.0" y="331.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#1e293b">Algorithms (Python/Rust/C)</text>
+  <rect x="248.0" y="318.0" width="174.1" height="18" rx="3" fill="#1e3a8a" opacity="0.88"/>
+  <text x="429.1" y="331.0" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f172a">1.89x (6278 w)</text>
+  <text x="238.0" y="359.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#1e293b">Natural Photos (CIFAR-10 RGB)</text>
+  <rect x="248.0" y="346.0" width="163.6" height="18" rx="3" fill="#7c3aed" opacity="0.88"/>
+  <text x="418.6" y="359.0" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f172a">1.78x (8043 w)</text>
+  <text x="238.0" y="387.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#1e293b">Proteomics (UniProt Swiss-Prot)</text>
+  <rect x="248.0" y="374.0" width="158.0" height="18" rx="3" fill="#15803d" opacity="0.88"/>
+  <text x="413.0" y="387.0" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f172a">1.72x (5862 w)</text>
+  <text x="238.0" y="415.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#1e293b">Preprints (arXiv 7 Fields)</text>
+  <rect x="248.0" y="402.0" width="156.1" height="18" rx="3" fill="#0369a1" opacity="0.88"/>
+  <text x="411.1" y="415.0" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f172a">1.70x (5915 w)</text>
+  <text x="238.0" y="443.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#1e293b">Biomedical Papers (EuropePMC)</text>
+  <rect x="248.0" y="430.0" width="155.9" height="18" rx="3" fill="#15803d" opacity="0.88"/>
+  <text x="410.9" y="443.0" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0f172a">1.69x (5792 w)</text>
+</svg>
