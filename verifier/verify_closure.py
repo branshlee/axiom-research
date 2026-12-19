@@ -603,6 +603,24 @@ def verify_paper(paper_dir: Path) -> dict[str, Any]:
             assert cf["reverse_total"] == cf["k_y"] + cf["k_x_given_y"]
             assert cf["margin_bits"] == cf["reverse_total"] - cf["forward_total"]
 
+    # 3i. Output-Side Algorithmic Evolution & Autonomous Narrative Planner Audit
+    ee_path = ev / "expression_evolution.json"
+    if ee_path.is_file():
+        ee = json.loads(ee_path.read_text())
+        assert ee.get("schema") == "axiom-research/expression-evolution/v1"
+        assert len(ee.get("planned_section_order", [])) >= 4, "must plan non-empty dynamic section order"
+        clm = ee.get("corpus_language_model", {})
+        assert clm.get("corpus_bytes_trained", 0) > 0, "corpus language model must train on real bytes"
+        assert clm.get("min_round_trip_fidelity_x1000", 0) == 1000, (
+            "all selected expression rules must achieve 1000/1000 lossless round-trip fidelity!"
+        )
+        rules = ee.get("selected_expression_rules", [])
+        assert len(rules) >= 2, "must emit audited evolved expression rules"
+        for rule in rules:
+            assert rule["fidelity_x1000"] == 1000
+        ign = ee.get("metacognitive_ignorance_frontier", {})
+        assert "autonomous_agenda" in ign and "weak_domains" in ign
+
     print(
         f"  [Layer 3 ✓] Semantic, Galois ({len(concepts)} concepts, {edge_count} Hasse edges), "
         f"Symmetry, Causal AMC (+{c_xy['margin_bits']}/-{abs(c_yx['margin_bits'])} bits, noise=indeterminate), "

@@ -1,0 +1,47 @@
+{
+  "schema": "axiom-research/expression-evolution/v1",
+  "milestone": "r1281-1380",
+  "narrative_mode": "empirical-breakthrough-and-falsification",
+  "compact_foundations": true,
+  "output_policy": {
+    "generation": 0,
+    "preferred_lang": "en",
+    "abstraction_level": 1,
+    "salience_weights": [220, 260, 200, 140, 100, 160],
+    "pragmatic_weights": [400, 260, 140, 200],
+    "repetition_decay_pct": 55,
+    "holdout_baseline_utility": 0,
+    "holdout_evolved_utility": 0,
+    "verifier": "axiom-godel-expression/v1"
+  },
+  "rsa_listener_state": {
+    "prior_discourses": 0,
+    "prior_feedbacks": 0,
+    "total_salience_gain_x1000": 4651,
+    "foregrounded_topics": ["empirical", "blueprint", "ignorance", "live-lean4-falsification", "domain:raw-vision-cifar-rgb"]
+  },
+  "planned_section_order": ["empirical", "blueprint", "ignorance", "measurements", "galois", "benchmarks", "reproducibility"],
+  "section_salience": [{"section": "empirical", "salience_x1000": 1963}, {"section": "blueprint", "salience_x1000": 1258}, {"section": "ignorance", "salience_x1000": 880}, {"section": "measurements", "salience_x1000": 550}, {"section": "galois", "salience_x1000": 360}, {"section": "benchmarks", "salience_x1000": 189}, {"section": "reproducibility", "salience_x1000": 200}],
+  "corpus_language_model": {
+    "corpus_bytes_trained": 28726,
+    "corpus_sources": ["raw-lang-en", "raw-lang-zh", "raw-math-latex", "raw-paper-arxiv", "raw-paper-biomed", "raw-paper-openalex"],
+    "mined_paper_idioms": ["Gamma", "tion", "oftp", "ation"],
+    "avg_corpus_mdl_x1000": 6148,
+    "min_round_trip_fidelity_x1000": 1000
+  },
+  "selected_expression_rules": [
+    {"kind": "opening_thesis", "lang": "en", "source": "seed:empirical-concise", "corpus_mdl_x1000": 6001, "fidelity_x1000": 1000, "utility_x1000": 1216, "pattern": "Direct empirical discovery at milestone {milestone}: {saved_bits} net bits compressed ({ratio}x) across {domains} unmodified scientific streams, driven by {primitives} evolved BLC abstractions ({delta_prims}) over {theories} lossless theories."},
+    {"kind": "falsification", "lang": "en", "source": "seed:falsification-analytical", "corpus_mdl_x1000": 6270, "fidelity_x1000": 1000, "utility_x1000": 1157, "pattern": "Crucially, empirical stress testing alone failed to expose a flaw in {statement}; formal evaluation under {verifier} falsified it constructively with witness {counterexample}."},
+    {"kind": "empirical_lead", "lang": "en", "source": "seed:empirical-concrete", "corpus_mdl_x1000": 6079, "fidelity_x1000": 1000, "utility_x1000": 1221, "pattern": "Without prior domain annotations, Axiom compressed {domain} by {ratio}x ({saved_bits} net bits across {worlds} worlds) using decompiled law {law} with discovered structure {structure}."},
+    {"kind": "cross_domain_bridge", "lang": "en", "source": "seed:bridge-balanced", "corpus_mdl_x1000": 6266, "fidelity_x1000": 1000, "utility_x1000": 1177, "pattern": "Cross-disciplinary unification: primitive {primitive} ({definition}) independently compresses {domains_hit}/{domains_total} orthogonal domains ({theories} theories, {saved_bits} bits saved), spanning {sample_domains}."},
+    {"kind": "causal_finding", "lang": "en", "source": "seed:causal-formal", "corpus_mdl_x1000": 6290, "fidelity_x1000": 1000, "utility_x1000": 1181, "pattern": "Janzing-Scholkopf conditional compression across {samples} {dataset} observations yields {direction} between {var_x} and {var_y} (margin {margin} bits)."},
+    {"kind": "ignorance_frontier", "lang": "en", "source": "seed:ignorance-concise", "corpus_mdl_x1000": 5983, "fidelity_x1000": 1000, "utility_x1000": 1233, "pattern": "Unexplained residual entropy concentrates in {weak_domains}; alongside {open_count} open conjectures and unnamed cross-domain hubs ({unnamed_bridges}), these define Axiom's autonomous next-cycle agenda."}
+  ],
+  "metacognitive_ignorance_frontier": {
+    "weak_domains": [{"domain": "Particle Physics (CERN LHC Dimuon)", "ratio": 0.7500, "worlds": 1104, "reason": "zero geometric stride quotients discovered yet"}, {"domain": "Dependency Syntax (UD CoNLL-U)", "ratio": 0.7224, "worlds": 3894, "reason": "high residual entropy under current CTS-8 / BLC depth"}, {"domain": "Encyclopedia (Chinese Wiki)", "ratio": 0.7121, "worlds": 3833, "reason": "high residual entropy under current CTS-8 / BLC depth"}, {"domain": "Bilingual Lexicon (CC-CEDICT)", "ratio": 0.6921, "worlds": 3703, "reason": "high residual entropy under current CTS-8 / BLC depth"}],
+    "open_conjectures": ["∀x. L39(x, x) = x", "∀x,y,z. L39(L39(x, y), z) = L39(x, L39(y, z))", "∀x. L41(x, x) = x", "∀x,y,z. L41(L41(x, y), z) = L41(x, L41(y, z))", "∀x. L42(x, x) = x", "∀x,y,z. L42(L42(x, y), z) = L42(x, L42(y, z))"],
+    "indeterminate_causal_pairs": ["Muon E1 (GeV) vs Dimuon M_mumu (GeV) (margin=0b, n=360)", "Muon Charge Q1 vs Dimuon M_mumu (GeV) (margin=0b, n=360)"],
+    "unnamed_bridge_primitives": ["L1 (25/27 domains, λ.λ.v2)", "L21 (23/27 domains, λ.λ.((v1 L1) v1))", "L186 (18/27 domains, L61(L62))", "L15 (12/27 domains, λ.λ.((((v1 v2) v1) L1) v1))", "L187 (11/27 domains, λ.λ.((v1 L186) v1))"],
+    "autonomous_agenda": ["Target highest-residual domain Particle Physics (CERN LHC Dimuon) (ratio 0.7500; zero geometric stride quotients discovered yet) with deeper cross-column or higher-order BLC abstractions.", "Escalate 9 open empirical conjectures (e.g., ∀x. L39(x, x) = x) from 16-probe stress testing to structural Lean 4 induction or deeper counterexample search.", "Resolve indeterminate physical causal pairs (Muon E1 (GeV) vs Dimuon M_mumu (GeV) (margin=0b, n=360)) by jointly conditioning on multi-particle latent columns (e.g., second-muon 4-momentum).", "Audit and conceptually name unnamed cross-domain bridge hubs (L1 (25/27 domains, λ.λ.v2)) spanning 224 total library primitives via Galois attribute decomposition."]
+  }
+}

@@ -11,12 +11,12 @@
       "@id": "./",
       "@type": ["Dataset", "ScholarlyArticle"],
       "name": "Axiom Monograph #0002: Evolutionary Milestone r1281-1380 (224 Primitives, 334,571 Theories)",
-      "description": "Zero-LLM pure-integer MDL & Binary Lambda Calculus autonomous scientific discovery monograph generated natively by Axiom (ad578bd) with four-layer independent verification (Lean 4.30.0 kernel proofs & refutations, bit-exact lossless .axc certificates, FCA Galois lattice closure, and SHA-256 hash-chained provenance). Proved: 4, Refuted: 1, Open: 9.",
+      "description": "Zero-LLM pure-integer MDL & Binary Lambda Calculus autonomous scientific discovery monograph generated natively by Axiom (589de21) with four-layer independent verification (Lean 4.30.0 kernel proofs & refutations, bit-exact lossless .axc certificates, FCA Galois lattice closure, and SHA-256 hash-chained provenance). Proved: 4, Refuted: 1, Open: 9.",
       "datePublished": "2026-12-19",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "author": {"@type": "Organization", "name": "Axiom Autonomous Discovery Engine", "url": "https://github.com/branshlee/axiom-research"},
       "keywords": ["Minimum Description Length", "Binary Lambda Calculus", "Lean 4", "Formal Concept Analysis", "Algorithmic Information Theory", "Zero-LLM Scientific Discovery"],
-      "hasPart": [{"@id": "PAPER.tex"}, {"@id": "PAPER.md"}, {"@id": "references.bib"}, {"@id": "lakefile.toml"}, {"@id": "lean-toolchain"}, {"@id": "figures/galois_lattice.svg"}, {"@id": "figures/blueprint_graph.svg"}, {"@id": "evidence/blueprint.json"}, {"@id": "evidence/ontology.json"}, {"@id": "evidence/conjectures.json"}, {"@id": "MANIFEST.sha256"}, {"@id": "PROVENANCE.json"}, {"@id": "evidence/empirical_findings.json"}, {"@id": "figures/domain_compression.svg"}, {"@id": "evidence/live_mdl_certificates.json"}, {"@id": "proofs/LiveMilestoneConjectures.lean"}, {"@id": "proofs/ScottAlgebraicLaws.lean"}, {"@id": "proofs/UniversalBlcClosure.lean"}]
+      "hasPart": [{"@id": "PAPER.tex"}, {"@id": "PAPER.md"}, {"@id": "references.bib"}, {"@id": "lakefile.toml"}, {"@id": "lean-toolchain"}, {"@id": "figures/galois_lattice.svg"}, {"@id": "figures/blueprint_graph.svg"}, {"@id": "evidence/blueprint.json"}, {"@id": "evidence/ontology.json"}, {"@id": "evidence/conjectures.json"}, {"@id": "MANIFEST.sha256"}, {"@id": "PROVENANCE.json"}, {"@id": "evidence/empirical_findings.json"}, {"@id": "figures/domain_compression.svg"}, {"@id": "evidence/live_mdl_certificates.json"}, {"@id": "evidence/expression_evolution.json"}, {"@id": "proofs/LiveMilestoneConjectures.lean"}, {"@id": "proofs/ScottAlgebraicLaws.lean"}, {"@id": "proofs/UniversalBlcClosure.lean"}]
     },
     {"@id": "PAPER.tex", "@type": "File", "encodingFormat": "application/x-tex", "name": "arXiv-ready LaTeX monograph source"},
     {"@id": "references.bib", "@type": "File", "encodingFormat": "application/x-bibtex", "name": "BibTeX bibliography"},
