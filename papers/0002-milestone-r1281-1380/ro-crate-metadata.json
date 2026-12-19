@@ -11,7 +11,7 @@
       "@id": "./",
       "@type": ["Dataset", "ScholarlyArticle"],
       "name": "Axiom Monograph #0002: Evolutionary Milestone r1281-1380 (224 Primitives, 334,571 Theories)",
-      "description": "Zero-LLM pure-integer MDL & Binary Lambda Calculus autonomous scientific discovery monograph generated natively by Axiom (319aba4) with four-layer independent verification (Lean 4.30.0 kernel proofs & refutations, bit-exact lossless .axc certificates, FCA Galois lattice closure, and SHA-256 hash-chained provenance). Proved: 4, Refuted: 1, Open: 9.",
+      "description": "Zero-LLM pure-integer MDL & Binary Lambda Calculus autonomous scientific discovery monograph generated natively by Axiom (ad578bd) with four-layer independent verification (Lean 4.30.0 kernel proofs & refutations, bit-exact lossless .axc certificates, FCA Galois lattice closure, and SHA-256 hash-chained provenance). Proved: 4, Refuted: 1, Open: 9.",
       "datePublished": "2026-12-19",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "author": {"@type": "Organization", "name": "Axiom Autonomous Discovery Engine", "url": "https://github.com/branshlee/axiom-research"},

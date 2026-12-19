@@ -4,14 +4,15 @@
   "slug": "0002-milestone-r1281-1380",
   "published_utc": "2026-12-19T00:00:00Z",
   "generator": "axiom publish (native pure-Rust zero-LLM)",
-  "axiom_commit": "319aba4",
+  "axiom_commit": "ad578bd",
   "knowledge_milestone": "r1281-1380",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "latex_source": "PAPER.tex",
   "blueprint": "evidence/blueprint.json",
   "ro_crate": "ro-crate-metadata.json",
   "parent_paper_id": "0001",
-  "parent_manifest_sha256": "252c6b7f41337b9b95a8c6ff50a97303264d07b0baaeb24758adf8c2bf7b751f",
+  "parent_manifest_sha256": "017513c502c6b5c487169843b5062669fc19915065af2fd1ac65389a5d718426",
   "manifest_file_count": 61,
-  "manifest_sha256": "9c43ca788ab475f21ad579a2a0dc5dd50728a163226fecd9844283b2224e0ad4"
+  "manifest_sha256": "cb92a5caeb594fd86571ece25d2655d5ec7e276914a035f1e14cdc30a88ccc36",
+  "manifest_files": 61
 }
