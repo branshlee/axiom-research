@@ -621,6 +621,28 @@ def verify_paper(paper_dir: Path) -> dict[str, Any]:
         ign = ee.get("metacognitive_ignorance_frontier", {})
         assert "autonomous_agenda" in ign and "weak_domains" in ign
 
+    # 3j. Unified Language-Science Closure & Emergent Concept Multiverse Audit
+    lmv_path = ev / "language_multiverse.json"
+    if lmv_path.is_file():
+        lmv = json.loads(lmv_path.read_text())
+        assert lmv.get("schema") == "axiom-research/language-multiverse/v1"
+        by_src = lmv.get("episodes_by_source", {})
+        assert sum(by_src.values()) == lmv.get("episodes_total", -1), (
+            "dialogue episode provenance counts must conserve episodes_total!"
+        )
+        gr = lmv.get("grammar", {})
+        assert gr.get("folding_depth", 0) >= 1, "unbounded ADIOS folding_depth must be >= 1"
+        assert gr.get("induced_mdl_bits", 1) <= gr.get("raw_mdl_bits", 0), (
+            "unsupervised ADIOS grammar must satisfy non-regressing MDL!"
+        )
+        mv = lmv.get("multiverse", {})
+        assert mv.get("nodes", 0) >= 1 and mv.get("edges", -1) >= 0
+        for br in lmv.get("emergent_scientific_bridges", []):
+            assert br.get("hops", 0) >= 1 and br.get("bridge_mi_mb", 0) > 0
+            assert len(br.get("path_keys", [])) == br["hops"] + 1, (
+                "ConceptMultiverse bridge path_keys length must equal hops + 1!"
+            )
+
     print(
         f"  [Layer 3 ✓] Semantic, Galois ({len(concepts)} concepts, {edge_count} Hasse edges), "
         f"Symmetry, Causal AMC (+{c_xy['margin_bits']}/-{abs(c_yx['margin_bits'])} bits, noise=indeterminate), "
